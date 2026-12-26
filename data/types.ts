@@ -13,10 +13,13 @@ export interface Question {
   domain: Domain;
   type: QuestionType;
   question: string;
+  question_pt: string;
   options: string[];
+  /** Same order as `options`. Omitted when the options are product terms that stay in English. */
+  options_pt?: string[];
   correct: number | number[]; // index(es) of correct answer(s)
   explanation: string;
   explanation_pt: string;
-  /** SNAF slide deck this question was derived from (module / section). */
+  /** Where to revise this: SNAF slide deck or Welcome to ServiceNow module. */
   source?: string;
 }

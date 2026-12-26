@@ -19,7 +19,7 @@ const domainColors: Record<string, string> = {
   "Users & Tasks":              "var(--domain-5)",
 };
 
-const letters = ["A", "B", "C", "D", "E", "F"];
+const letters = ["A", "B", "C", "D", "E", "F", "G"];
 
 export default function QuestionCard({
   question, selected, revealed, onSelect, questionNumber, total,
@@ -113,11 +113,21 @@ export default function QuestionCard({
       >
         {question.question}
       </p>
+      {revealed && (
+        <p
+          lang="pt-BR"
+          className="text-sm leading-relaxed mb-5 pl-3 whitespace-pre-wrap fade-up"
+          style={{ color: "var(--text-muted)", borderLeft: "2px solid var(--teal)" }}
+        >
+          {question.question_pt}
+        </p>
+      )}
 
       {/* Options */}
       <div className="space-y-2">
         {question.options.map((opt, idx) => {
           const s = getState(idx);
+          const optPt = question.options_pt?.[idx];
           return (
             <button
               key={idx}
@@ -131,7 +141,14 @@ export default function QuestionCard({
               >
                 {letters[idx]}
               </span>
-              <span className="text-sm leading-relaxed flex-1">{opt}</span>
+              <span className="text-sm leading-relaxed flex-1">
+                {opt}
+                {revealed && optPt && optPt !== opt && (
+                  <span lang="pt-BR" className="block text-xs mt-1" style={{ color: "var(--text-muted)" }}>
+                    {optPt}
+                  </span>
+                )}
+              </span>
               {revealed && badgeLabel[s] && (
                 <span
                   className="text-xs font-semibold shrink-0 self-center"
@@ -169,14 +186,14 @@ export default function QuestionCard({
               {question.explanation_pt}
             </p>
           </div>
-          {/* Where to revise this in the SNAF decks */}
+          {/* Where to revise this */}
           {question.source && (
             <div
               className="px-4 py-2"
               style={{ background: "var(--bg-surface)", borderTop: "1px solid var(--border)" }}
             >
               <span className="text-xs" style={{ color: "var(--text-muted)" }}>
-                Slide reference: {question.source}
+                Reference: {question.source}
               </span>
             </div>
           )}

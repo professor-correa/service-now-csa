@@ -12,11 +12,18 @@ export const dataMigrationQuestions: Question[] = [
     domain: "Data Migration and Integration",
     type: "single",
     question: "What is an Import Set?",
+    question_pt: "O que é um Import Set?",
     options: [
-      "A scheduled job that copies records between two tables",
-      "A tool used to import data from various data sources and map that data into ServiceNow tables",
+      "A scheduled job that copies records between two tables of the instance",
+      "A tool that brings external data into ServiceNow tables",
       "An XML snapshot of configuration records used for migration",
       "A many-to-many table that joins two data sources",
+    ],
+    options_pt: [
+      "Um scheduled job que copia registros entre duas tabelas da instância",
+      "Uma ferramenta que traz dados externos para tabelas do ServiceNow",
+      "Um snapshot XML de registros de configuração usado para migração",
+      "Uma tabela muitos-para-muitos que une duas fontes de dados",
     ],
     correct: 1,
     explanation:
@@ -31,6 +38,7 @@ export const dataMigrationQuestions: Question[] = [
     type: "multiple",
     question:
       "Which of the following are valid Import Set DATA SOURCES? (Choose 4)",
+    question_pt: "Quais das seguintes são FONTES DE DADOS válidas para Import Sets? (Escolha 4)",
     options: ["CSV", "Excel", "XML", "JDBC", "Update Set XML"],
     correct: [0, 1, 2, 3],
     explanation:
@@ -45,11 +53,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "What is the Import Set Table, and how are its fields created?",
+    question_pt: "O que é a Import Set Table e como seus campos são criados?",
     options: [
-      "It is the final destination table; its fields are defined by the administrator before the import",
-      "It is a STAGING area for records imported from a data source; its fields are generated automatically based on the imported data",
-      "It is a database view joining the source and target tables",
-      "It is a temporary table that is deleted as soon as the file is uploaded",
+      "The final destination table; its fields are defined by the administrator",
+      "A staging table; its fields are generated from the imported data",
+      "A database view; its fields come from the source and target tables",
+      "A log table; its fields are fixed and store only the import errors",
+    ],
+    options_pt: [
+      "A tabela de destino final; seus campos são definidos pelo administrador",
+      "Uma tabela de staging; seus campos são gerados a partir dos dados importados",
+      "Uma database view; seus campos vêm das tabelas de origem e destino",
+      "Uma tabela de log; seus campos são fixos e armazenam apenas os erros da importação",
     ],
     correct: 1,
     explanation:
@@ -64,11 +79,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "You reuse an EXISTING import set table to load a new file that contains extra columns. What happens?",
+    question_pt: "Você reutiliza uma import set table EXISTENTE para carregar um novo arquivo com colunas extras. O que acontece?",
     options: [
-      "The import fails because the structure does not match",
-      "Any missing fields are added automatically to the import set table",
+      "The import fails because the table structure does not match",
+      "The missing fields are added to the import set table",
       "The extra columns are silently discarded",
       "A second import set table is created automatically",
+    ],
+    options_pt: [
+      "A importação falha porque a estrutura da tabela não coincide",
+      "Os campos que faltam são adicionados à import set table",
+      "As colunas extras são descartadas silenciosamente",
+      "Uma segunda import set table é criada automaticamente",
     ],
     correct: 1,
     explanation:
@@ -83,11 +105,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "multiple",
     question:
       "Which importing recommendations are given before running an import? (Choose 3)",
+    question_pt: "Quais recomendações são dadas antes de executar uma importação? (Escolha 3)",
     options: [
       "Understand what data you are bringing in and where it should be placed",
       "Plan time before the import to verify data — remove obsolete data and fix inaccurate data",
       "Avoid importing extremely large chunks of data, which can cause extensive delays",
       "Always import directly into production so the data is immediately usable",
+    ],
+    options_pt: [
+      "Entender quais dados você está trazendo e onde devem ser colocados",
+      "Reservar tempo antes da importação para verificar os dados — remover dados obsoletos e corrigir dados imprecisos",
+      "Evitar importar blocos de dados extremamente grandes, que podem causar grandes atrasos",
+      "Sempre importar diretamente em produção para que os dados fiquem utilizáveis de imediato",
     ],
     correct: [0, 1, 2],
     explanation:
@@ -101,11 +130,18 @@ export const dataMigrationQuestions: Question[] = [
     domain: "Data Migration and Integration",
     type: "single",
     question: "What is a Transform Map?",
+    question_pt: "O que é um Transform Map?",
     options: [
-      "A script that converts XML into JSON during an integration",
-      "A set of field maps that define the relationships between fields in an import set table and fields in a target table",
-      "A visual map of CI relationships in the CMDB",
-      "The schedule that determines when an import runs",
+      "A script that converts XML payloads into JSON during an integration",
+      "A set of field maps between an import set table and a target table",
+      "A visual map of the relationships between the CIs in the CMDB",
+      "A schedule that determines when each of the imports will run",
+    ],
+    options_pt: [
+      "Um script que converte payloads XML em JSON durante uma integração",
+      "Um conjunto de field maps entre uma import set table e uma tabela de destino",
+      "Um mapa visual dos relacionamentos entre os CIs do CMDB",
+      "Uma agenda que determina quando cada importação será executada",
     ],
     correct: 1,
     explanation:
@@ -120,6 +156,7 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "Which related link performs the SIMPLEST mapping method when the source and target field names are identical?",
+    question_pt: "Qual related link executa o método de mapeamento MAIS SIMPLES quando os nomes dos campos de origem e destino são idênticos?",
     options: [
       "Mapping Assist",
       "Auto Map Matching Fields",
@@ -138,11 +175,18 @@ export const dataMigrationQuestions: Question[] = [
     domain: "Data Migration and Integration",
     type: "single",
     question: "What does it mean to COALESCE a field on a transform map?",
+    question_pt: "O que significa fazer COALESCE de um campo em um transform map?",
     options: [
-      "The field is ignored during the transform",
-      "The field is used as a unique key: if a match is found the existing record is UPDATED; if no match is found a new record is INSERTED",
-      "The field values from source and target are concatenated",
-      "The field becomes mandatory on the target table",
+      "The field is ignored during the transform and keeps its previous value",
+      "The field is used as a unique key to match existing records",
+      "The values from the source and target fields are joined together",
+      "The field becomes mandatory on the target table after the import",
+    ],
+    options_pt: [
+      "O campo é ignorado durante o transform e mantém o valor anterior",
+      "O campo é usado como chave única para encontrar registros existentes",
+      "Os valores dos campos de origem e destino são unidos",
+      "O campo se torna obrigatório na tabela de destino após a importação",
     ],
     correct: 1,
     explanation:
@@ -157,6 +201,7 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "HR imported 200 records last month. This month they send the same 200 records plus 300 new ones. If NO coalesce field is defined, how many records will the table hold after the second import?",
+    question_pt: "O RH importou 200 registros no mês passado. Neste mês, envia os mesmos 200 registros mais 300 novos. Se NENHUM campo de coalesce for definido, quantos registros a tabela terá após a segunda importação?",
     options: ["500", "700", "300", "200"],
     correct: 1,
     explanation:
@@ -171,11 +216,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "multiple",
     question:
       "Which coalesce configurations are supported in Import Sets? (Choose 3)",
+    question_pt: "Quais configurações de coalesce são suportadas em Import Sets? (Escolha 3)",
     options: [
       "Single-field coalesce",
       "Multiple-field coalesce (ALL coalesce field values must match)",
       "Conditional coalesce using a script that returns the sys_id of the target record",
       "Automatic coalesce on sys_created_on",
+    ],
+    options_pt: [
+      "Coalesce de um único campo",
+      "Coalesce de vários campos (TODOS os valores dos campos de coalesce devem corresponder)",
+      "Coalesce condicional usando um script que retorna o sys_id do registro de destino",
+      "Coalesce automático em sys_created_on",
     ],
     correct: [0, 1, 2],
     explanation:
@@ -190,11 +242,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "Which module is used as the FIRST step to bring a spreadsheet into the platform, and what does it ask for?",
+    question_pt: "Qual módulo é usado como PRIMEIRO passo para trazer uma planilha para a plataforma e o que ele pede?",
     options: [
-      "System Import Sets > Load Data — create or choose an import set table, upload the file and specify the header row and sheet number",
-      "System Update Sets > Retrieved Update Sets — import from XML",
-      "System Definition > Tables — create the target table",
-      "System Import Sets > Transform Maps — map the fields first",
+      "System Import Sets > Load Data — asks for the import set table and the file",
+      "System Update Sets > Retrieved Update Sets — asks for the XML file to import",
+      "System Definition > Tables — asks for the target table and its columns",
+      "System Import Sets > Transform Maps — asks for the field mapping first",
+    ],
+    options_pt: [
+      "System Import Sets > Load Data — pede a import set table e o arquivo",
+      "System Update Sets > Retrieved Update Sets — pede o arquivo XML a importar",
+      "System Definition > Tables — pede a tabela de destino e suas colunas",
+      "System Import Sets > Transform Maps — pede primeiro o mapeamento dos campos",
     ],
     correct: 0,
     explanation:
@@ -209,11 +268,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "When defining a transform map, which tables can be selected as the TARGET?",
+    question_pt: "Ao definir um transform map, quais tabelas podem ser selecionadas como DESTINO (target)?",
     options: [
-      "Only tables in the Global scope",
-      "Tables within the currently selected application scope, the global scope, or tables that grant write access to other applications",
-      "Only tables that extend Task",
-      "Only tables created by the same administrator",
+      "Any table of the instance, regardless of its scope or its access settings",
+      "Tables in the current scope, in global, or that grant write access",
+      "Only tables that extend Task, because they share the same base fields",
+      "Only tables that were created by the administrator running the import",
+    ],
+    options_pt: [
+      "Qualquer tabela da instância, independentemente do escopo ou das configurações de acesso",
+      "Tabelas do escopo atual, do global ou que concedem acesso de escrita",
+      "Somente tabelas que estendem Task, porque compartilham os mesmos campos base",
+      "Somente tabelas criadas pelo administrador que executa a importação",
     ],
     correct: 1,
     explanation:
@@ -230,11 +296,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "What is the difference between Discovery and Service Mapping?",
+    question_pt: "Qual é a diferença entre Discovery e Service Mapping?",
     options: [
-      "Discovery is top-down; Service Mapping is horizontal",
-      "Discovery scans the network to inventory devices and applications (horizontal discovery) and updates the CMDB; Service Mapping augments the CMDB with the relationships and dependencies that compose a Service (top-down mapping)",
-      "Discovery maps business services; Service Mapping inventories hardware",
-      "They are the same product with different licensing tiers",
+      "Discovery works top-down from a service; Service Mapping scans the network horizontally",
+      "Discovery inventories devices on the network; Service Mapping maps what makes up a service",
+      "Discovery imports CIs from spreadsheets; Service Mapping imports them from other instances",
+      "Discovery and Service Mapping are the same product, sold under different licensing tiers",
+    ],
+    options_pt: [
+      "Discovery trabalha de cima para baixo a partir de um serviço; Service Mapping varre a rede horizontalmente",
+      "Discovery inventaria os dispositivos da rede; Service Mapping mapeia o que compõe um serviço",
+      "Discovery importa CIs de planilhas; Service Mapping os importa de outras instâncias",
+      "Discovery e Service Mapping são o mesmo produto, vendido em níveis de licença diferentes",
     ],
     correct: 1,
     explanation:
@@ -249,11 +322,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "Which component does Discovery leverage to gather information about devices and return results to the instance?",
+    question_pt: "Qual componente o Discovery usa para coletar informações sobre dispositivos e devolver os resultados à instância?",
     options: [
-      "The MID Server (a lightweight Java process running on a customer Linux or Windows server)",
+      "The MID Server",
       "The Import Set Table",
       "An Integration Hub spoke",
       "The Guest user account",
+    ],
+    options_pt: [
+      "O MID Server",
+      "A Import Set Table",
+      "Um spoke do Integration Hub",
+      "A conta de usuário Guest",
     ],
     correct: 0,
     explanation:
@@ -269,11 +349,18 @@ export const dataMigrationQuestions: Question[] = [
     domain: "Data Migration and Integration",
     type: "single",
     question: "What is an Update Set?",
+    question_pt: "O que é um Update Set?",
     options: [
-      "A backup of the instance database",
-      "A group of configuration changes packaged as an XML file that can be moved from one instance to another",
-      "A collection of import sets scheduled to run together",
-      "A set of records exported to CSV for reporting",
+      "A full backup of the instance database that can be restored at any time",
+      "A group of configuration changes that can move between instances",
+      "A collection of import sets that are scheduled to run together",
+      "A set of data records exported to CSV files for reporting",
+    ],
+    options_pt: [
+      "Um backup completo do banco de dados da instância, restaurável a qualquer momento",
+      "Um grupo de alterações de configuração que pode ser movido entre instâncias",
+      "Uma coleção de import sets agendados para rodar juntos",
+      "Um conjunto de registros de dados exportados em CSV para relatórios",
     ],
     correct: 1,
     explanation:
@@ -288,12 +375,20 @@ export const dataMigrationQuestions: Question[] = [
     type: "multiple",
     question:
       "Which of the following ARE captured in an update set? (Choose 4)",
+    question_pt: "Quais dos seguintes SÃO capturados em um update set? (Escolha 4)",
     options: [
       "Business Rules",
       "Client Scripts",
       "UI Policies",
       "Tables, fields, forms and views",
       "New incident and change records",
+    ],
+    options_pt: [
+      "Business Rules",
+      "Client Scripts",
+      "UI Policies",
+      "Tabelas, campos, formulários e views",
+      "Novos registros de incident e change",
     ],
     correct: [0, 1, 2, 3],
     explanation:
@@ -308,11 +403,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "You need to move user records and locations to another instance along with your configuration changes. What should you use?",
+    question_pt: "Você precisa mover registros de usuários e localizações para outra instância junto com suas alterações de configuração. O que deve usar?",
     options: [
       "Add them to the update set manually",
-      "Use the Export XML function to move the data records",
-      "Use a database view",
+      "Use Export XML to move the data records",
+      "Use a database view to join both instances",
       "Data records cannot be moved between instances",
+    ],
+    options_pt: [
+      "Adicioná-los manualmente ao update set",
+      "Usar Export XML para mover os registros de dados",
+      "Usar uma database view para unir as duas instâncias",
+      "Registros de dados não podem ser movidos entre instâncias",
     ],
     correct: 1,
     explanation:
@@ -327,11 +429,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "What is the best practice regarding the DEFAULT update set?",
+    question_pt: "Qual é a boa prática em relação ao DEFAULT update set?",
     options: [
-      "Use it for all changes so nothing is missed",
-      "Do not use the Default update set for moving customizations between instances — use a named (user-created) update set; the global default update set should never be changed, deleted or moved between systems",
-      "Rename the Default update set for each project",
-      "Mark the Default update set complete at the end of each day",
+      "Use it for every change, so that nothing is missed in the migration",
+      "Do not use it to move changes; create a named update set instead",
+      "Rename it at the start of each project and move it between instances",
+      "Mark it as Complete at the end of each day and export it to XML",
+    ],
+    options_pt: [
+      "Usá-lo em todas as alterações, para que nada se perca na migração",
+      "Não usá-lo para mover alterações; criar um update set nomeado",
+      "Renomeá-lo no início de cada projeto e movê-lo entre instâncias",
+      "Marcá-lo como Complete ao final de cada dia e exportá-lo em XML",
     ],
     correct: 1,
     explanation:
@@ -346,11 +455,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "You created a new update set and want your configuration changes to be captured in it immediately. What must you do?",
+    question_pt: "Você criou um novo update set e quer que suas alterações de configuração sejam capturadas nele imediatamente. O que deve fazer?",
     options: [
       "Select Submit and Make Current",
       "Mark the update set as Complete",
       "Export it to XML first",
       "Add it to a batch",
+    ],
+    options_pt: [
+      "Selecionar Submit and Make Current",
+      "Marcar o update set como Complete",
+      "Exportá-lo para XML primeiro",
+      "Adicioná-lo a um batch",
     ],
     correct: 0,
     explanation:
@@ -365,11 +481,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "What happens when you change an update set's state to Complete?",
+    question_pt: "O que acontece quando você muda o state de um update set para Complete?",
     options: [
-      "The changes are automatically committed to production",
-      "The update set becomes available for other instances to retrieve, no additional customizations are tracked in it, and it can be exported to XML",
-      "The update set is deleted from the local instance",
-      "All changes are rolled back for review",
+      "Its changes are committed to the production instance automatically",
+      "It stops tracking changes and can be retrieved by other instances",
+      "It is deleted from the local instance once the export has finished",
+      "Its changes are rolled back until a second administrator reviews them",
+    ],
+    options_pt: [
+      "Suas alterações recebem commit automaticamente na instância de produção",
+      "Ele para de rastrear alterações e pode ser recuperado por outras instâncias",
+      "Ele é excluído da instância local assim que a exportação termina",
+      "Suas alterações são revertidas até que um segundo administrador as revise",
     ],
     correct: 1,
     explanation:
@@ -384,9 +507,10 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "What is the correct sequence for applying an update set exported from another instance?",
+    question_pt: "Qual é a sequência correta para aplicar um update set exportado de outra instância?",
     options: [
       "Preview, Retrieve, Commit",
-      "Retrieve (Import Update Set from XML), Preview, Commit",
+      "Retrieve, Preview, Commit",
       "Commit, Preview, Retrieve",
       "Retrieve, Commit, Preview",
     ],
@@ -403,11 +527,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "Why is PREVIEWING an update set important, and what is a typical error found during preview?",
+    question_pt: "Por que fazer o PREVIEW de um update set é importante e qual é um erro típico encontrado nele?",
     options: [
-      "Preview compiles the XML; typical errors are syntax problems",
-      "Preview compares the update set with updates on the local instance to detect potential issues before migration — for example a form referencing a field that does not exist on the target instance",
-      "Preview creates a backup of the target instance",
-      "Preview automatically resolves all conflicts, so errors never appear",
+      "It compiles the XML file; a typical error is a syntax problem in a script",
+      "It detects conflicts before the commit; a typical error is a missing field",
+      "It creates a backup of the target; a typical error is a lack of disk space",
+      "It resolves all conflicts automatically, so there are no typical errors",
+    ],
+    options_pt: [
+      "Compila o arquivo XML; um erro típico é um problema de sintaxe em um script",
+      "Detecta conflitos antes do commit; um erro típico é um campo ausente",
+      "Cria um backup do destino; um erro típico é a falta de espaço em disco",
+      "Resolve todos os conflitos automaticamente, portanto não há erros típicos",
     ],
     correct: 1,
     explanation:
@@ -422,11 +553,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "How do you retrieve update sets directly from a REMOTE (sub-production) instance?",
+    question_pt: "Como recuperar update sets diretamente de uma instância REMOTA (sub-produção)?",
     options: [
-      "Export the XML and email it to the production administrator",
-      "In the production instance, create an Update Source (All > System Update Sets > Update Sources > New) with the connection details, test the connection, then select the source and use Retrieve Completed Update Sets",
-      "Clone the sub-production instance over production",
-      "Use System Import Sets > Load Data with a JDBC data source",
+      "Export the XML file and send it by email to the administrator of production",
+      "Create an Update Source in production and retrieve the completed update sets",
+      "Clone the sub-production instance over production during a maintenance window",
+      "Use System Import Sets > Load Data in production with a JDBC data source",
+    ],
+    options_pt: [
+      "Exportar o arquivo XML e enviá-lo por e-mail ao administrador de produção",
+      "Criar um Update Source em produção e recuperar os update sets concluídos",
+      "Clonar a instância de sub-produção sobre a produção em uma janela de manutenção",
+      "Usar System Import Sets > Load Data em produção com uma fonte de dados JDBC",
     ],
     correct: 1,
     explanation:
@@ -441,11 +579,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "Several update sets modified the SAME object (for example the Incident form) and are merged. Which change survives?",
+    question_pt: "Vários update sets modificaram o MESMO objeto (por exemplo, o formulário Incident) e passam por merge. Qual alteração sobrevive?",
     options: [
       "The oldest change, to protect the original configuration",
-      "The most recent change is the one moved to the new, merged update set",
+      "The most recent change, in the merged update set",
       "Both changes are kept as separate entries",
       "The merge is blocked until the conflict is resolved manually",
+    ],
+    options_pt: [
+      "A alteração mais antiga, para proteger a configuração original",
+      "A alteração mais recente, no update set resultante do merge",
+      "Ambas as alterações são mantidas como entradas separadas",
+      "O merge é bloqueado até que o conflito seja resolvido manualmente",
     ],
     correct: 1,
     explanation:
@@ -459,11 +604,18 @@ export const dataMigrationQuestions: Question[] = [
     domain: "Data Migration and Integration",
     type: "single",
     question: "What are BATCH update sets used for?",
+    question_pt: "Para que servem os update sets em BATCH?",
     options: [
-      "To split one large update set into smaller ones automatically",
-      "To group multiple update sets together so they can be previewed and committed in bulk, avoiding wrong commit order or leaving sets out",
+      "To split one large update set into several smaller ones automatically",
+      "To preview and commit several update sets together, in order",
       "To schedule update sets to commit overnight",
-      "To convert update sets into store applications",
+      "To convert update sets into applications for the ServiceNow Store",
+    ],
+    options_pt: [
+      "Dividir automaticamente um update set grande em vários menores",
+      "Fazer preview e commit de vários update sets juntos, em ordem",
+      "Agendar o commit de update sets durante a madrugada",
+      "Converter update sets em aplicações para a ServiceNow Store",
     ],
     correct: 1,
     explanation:
@@ -478,7 +630,14 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "How many records does ServiceNow recommend limiting each update set to?",
+    question_pt: "A quantos registros o ServiceNow recomenda limitar cada update set?",
     options: ["A maximum of 100 records", "A maximum of 500 records", "A maximum of 1000 records", "There is no recommended limit"],
+    options_pt: [
+      "No máximo 100 registros",
+      "No máximo 500 registros",
+      "No máximo 1000 registros",
+      "Não há limite recomendado",
+    ],
     correct: 0,
     explanation:
       "ServiceNow recommends limiting each update set to a maximum of 100 records to reduce potential conflicts and make it easier to identify and review changes, keeping the migration clear and manageable.",
@@ -492,11 +651,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "Portal pages related to dashboard tabs are not automatically transferred in update sets. What should you use to include them?",
+    question_pt: "Páginas de portal relacionadas a abas de dashboard não são transferidas automaticamente em update sets. O que você deve usar para incluí-las?",
     options: [
       "The Export XML function on each page",
-      "The Unload Dashboard function, which unloads the entire dashboard with all its related tabs and portal pages",
-      "A batch update set",
+      "The Unload Dashboard function",
+      "A batch update set with one set per page",
       "The Import Update Set from XML action",
+    ],
+    options_pt: [
+      "A função Export XML em cada página",
+      "A função Unload Dashboard",
+      "Um batch update set com um set por página",
+      "A ação Import Update Set from XML",
     ],
     correct: 1,
     explanation:
@@ -511,11 +677,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "What is the guidance about loading an update set created on an OLDER family release into an instance running a NEWER family release?",
+    question_pt: "Qual é a orientação sobre carregar um update set criado em uma family release MAIS ANTIGA em uma instância com family release MAIS NOVA?",
     options: [
-      "It is blocked by the platform",
-      "It can still be loaded, but additional testing is required to confirm compatibility; loading from a newer release onto an older instance may require extensive testing",
-      "It works with no testing because update sets are version independent",
-      "It is only possible through a remote update source",
+      "It is blocked by the platform until both instances are on the same release",
+      "It can be loaded, but additional compatibility testing is required",
+      "It works with no testing, because update sets are version independent",
+      "It is only possible when the set is retrieved from a remote update source",
+    ],
+    options_pt: [
+      "É bloqueado pela plataforma até que ambas as instâncias estejam na mesma release",
+      "Pode ser carregado, mas são necessários testes adicionais de compatibilidade",
+      "Funciona sem testes, porque update sets independem de versão",
+      "Só é possível quando o set é recuperado de um update source remoto",
     ],
     correct: 1,
     explanation:
@@ -530,11 +703,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "Why can mismatched sys_id values between instances cause update set problems, and how is this mitigated?",
+    question_pt: "Por que valores de sys_id divergentes entre instâncias podem causar problemas em update sets e como mitigar isso?",
     options: [
-      "They cannot cause problems because sys_ids are regenerated on commit",
-      "Some platform records are created on an instance after provisioning and do not match between instances; cloning the production instance onto the sub-production instance mitigates this",
-      "Update sets ignore sys_id and match by name instead",
-      "The issue is fixed by increasing the update set record limit",
+      "They cannot cause problems, because sys_ids are regenerated on every commit",
+      "Some records are created after provisioning; clone production to sub-production",
+      "Update sets match records by name; rename the records on the target instance",
+      "Large update sets lose their sys_ids; increase the update set record limit",
+    ],
+    options_pt: [
+      "Não podem causar problemas, porque os sys_ids são regenerados a cada commit",
+      "Alguns registros são criados após o provisionamento; clone a produção para a sub-produção",
+      "Update sets associam registros pelo nome; renomeie os registros na instância de destino",
+      "Update sets grandes perdem seus sys_ids; aumente o limite de registros do update set",
     ],
     correct: 1,
     explanation:
@@ -549,11 +729,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "What is the recommendation for naming update sets?",
+    question_pt: "Qual é a recomendação para nomear update sets?",
     options: [
-      "Use the date only, so sets sort chronologically",
-      "Use easily identifiable names — initials, story numbers or descriptive keywords (for example 'ST-12345' or 'Incident Form Customizations')",
-      "Always use the default name generated by the platform",
-      "Use the name of the target instance",
+      "Use only the creation date, so that the sets sort chronologically",
+      "Use identifiable names, such as a story number or keywords",
+      "Always keep the default name that is generated by the platform",
+      "Use the name of the target instance followed by a sequence number",
+    ],
+    options_pt: [
+      "Usar apenas a data de criação, para que os sets fiquem em ordem cronológica",
+      "Usar nomes identificáveis, como um número de story ou palavras-chave",
+      "Manter sempre o nome padrão gerado pela plataforma",
+      "Usar o nome da instância de destino seguido de um número sequencial",
     ],
     correct: 1,
     explanation:
@@ -568,11 +755,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "Which statement about UNSAFE edits during an update set commit is correct?",
+    question_pt: "Qual afirmação sobre edições INSEGURAS (unsafe edits) durante o commit de um update set está correta?",
     options: [
-      "Unsafe edits (for example field type changes on fields with data) are skipped automatically",
-      "Unsafe edits are NOT automatically skipped and must be applied manually",
-      "Unsafe edits cause the entire commit to roll back",
-      "Unsafe edits are only possible when retrieving from a remote instance",
+      "They are skipped automatically and are listed in the commit log",
+      "They are not skipped automatically and must be applied manually",
+      "They cause the entire commit to be rolled back automatically",
+      "They only happen when the set comes from a remote instance",
+    ],
+    options_pt: [
+      "São ignoradas automaticamente e listadas no log do commit",
+      "Não são ignoradas automaticamente e devem ser aplicadas manualmente",
+      "Fazem com que todo o commit seja revertido automaticamente",
+      "Só acontecem quando o set vem de uma instância remota",
     ],
     correct: 1,
     explanation:
@@ -587,11 +781,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "Which flow operations are available for update sets in Workflow Studio?",
+    question_pt: "Quais operações de flow estão disponíveis para update sets no Workflow Studio?",
     options: [
       "Create, complete, retrieve, preview and commit",
-      "Only preview and commit",
+      "Preview and commit only; the other steps are manual",
       "Only export to XML",
-      "Update sets cannot be manipulated by flows",
+      "None; update sets cannot be manipulated by flows",
+    ],
+    options_pt: [
+      "Criar, concluir, recuperar, fazer preview e commit",
+      "Somente preview e commit; os outros passos são manuais",
+      "Somente exportar para XML",
+      "Nenhuma; update sets não podem ser manipulados por flows",
     ],
     correct: 0,
     explanation:
@@ -606,11 +807,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "Which statement about GLOBAL business rules versus script includes is correct?",
+    question_pt: "Qual afirmação sobre business rules GLOBAIS e script includes está correta?",
     options: [
-      "Global business rules load on every page, unlike script includes which load on request",
-      "Script includes load on every page, unlike global business rules",
+      "Global business rules load on every page; script includes load on request",
+      "Script includes load on every page; global business rules load on request",
       "Both load only when a record is saved",
       "Neither loads until a flow calls them",
+    ],
+    options_pt: [
+      "Business rules globais carregam em todas as páginas; script includes carregam sob demanda",
+      "Script includes carregam em todas as páginas; business rules globais carregam sob demanda",
+      "Ambos carregam somente quando um registro é salvo",
+      "Nenhum carrega até que um flow os chame",
     ],
     correct: 0,
     explanation:
@@ -625,11 +833,18 @@ export const dataMigrationQuestions: Question[] = [
     type: "single",
     question:
       "What is the Connection Dashboard used for?",
+    question_pt: "Para que serve o Connection Dashboard?",
     options: [
-      "To monitor MID Server health during Discovery",
-      "To see, manage and monitor all connections your instance has with external systems, both inbound and outbound, in one place",
-      "To manage database connections between tables",
-      "To track update set retrieval from remote instances",
+      "To monitor the health of the MID Servers used by Discovery",
+      "To monitor the instance's connections with external systems",
+      "To manage the relationships between the tables of the database",
+      "To track the retrieval of update sets from remote instances",
+    ],
+    options_pt: [
+      "Monitorar a saúde dos MID Servers usados pelo Discovery",
+      "Monitorar as conexões da instância com sistemas externos",
+      "Gerenciar os relacionamentos entre as tabelas do banco de dados",
+      "Acompanhar a recuperação de update sets de instâncias remotas",
     ],
     correct: 1,
     explanation:

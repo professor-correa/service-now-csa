@@ -11,11 +11,18 @@ export const instanceConfigurationQuestions: Question[] = [
     domain: "Instance Configuration",
     type: "single",
     question: "What is a baseline implementation in ServiceNow?",
+    question_pt: "O que é uma implementação baseline no ServiceNow?",
     options: [
-      "An instance with all plugins activated",
-      "A set of installed applications on a ServiceNow instance, before any configuration or customization has been done",
-      "The production instance after go-live",
-      "A backup taken before an upgrade",
+      "An instance with all available plugins and demo data already activated",
+      "The set of installed applications before any configuration or customization",
+      "The production instance as it stands right after the go-live of a project",
+      "A backup of the instance taken automatically before each family upgrade",
+    ],
+    options_pt: [
+      "Uma instância com todos os plugins disponíveis e dados de demonstração já ativados",
+      "O conjunto de aplicações instaladas antes de qualquer configuração ou customização",
+      "A instância de produção como está logo após o go-live de um projeto",
+      "Um backup da instância feito automaticamente antes de cada upgrade de família",
     ],
     correct: 1,
     explanation:
@@ -30,11 +37,18 @@ export const instanceConfigurationQuestions: Question[] = [
     type: "single",
     question:
       "How many instances is every customer organization provisioned with by default?",
+    question_pt: "Quantas instâncias cada organização cliente recebe por padrão?",
     options: [
-      "One production instance only",
-      "At least two: a production instance and a non-production (sub-production) instance",
+      "One production instance only; others are purchased separately",
+      "At least two: one production and one non-production",
       "Three: development, test and production",
-      "One instance per department",
+      "One instance for each department that uses the platform",
+    ],
+    options_pt: [
+      "Apenas uma instância de produção; as outras são compradas à parte",
+      "Pelo menos duas: uma de produção e uma de não produção",
+      "Três: desenvolvimento, teste e produção",
+      "Uma instância para cada departamento que usa a plataforma",
     ],
     correct: 1,
     explanation:
@@ -49,11 +63,18 @@ export const instanceConfigurationQuestions: Question[] = [
     type: "single",
     question:
       "Which architecture does ServiceNow employ as its standard offering?",
+    question_pt: "Qual arquitetura o ServiceNow adota como oferta padrão?",
     options: [
       "Single-instance, multi-tenant — customers share one database",
-      "Multi-instance, single-tenant — each instance has an isolated database with its own data, applications and customizations",
-      "Multi-instance, multi-tenant with shared application servers",
-      "On-premise only architecture",
+      "Multi-instance, single-tenant — each instance has its own database",
+      "Multi-instance, multi-tenant — customers share the application servers",
+      "On-premise only — each customer hosts the platform in its own data center",
+    ],
+    options_pt: [
+      "Instância única, multi-tenant — os clientes compartilham um banco de dados",
+      "Multi-instância, single-tenant — cada instância tem seu próprio banco de dados",
+      "Multi-instância, multi-tenant — os clientes compartilham os servidores de aplicação",
+      "Somente on-premise — cada cliente hospeda a plataforma em seu próprio data center",
     ],
     correct: 1,
     explanation:
@@ -67,11 +88,18 @@ export const instanceConfigurationQuestions: Question[] = [
     domain: "Instance Configuration",
     type: "single",
     question: "What is the primary purpose of a Personal Developer Instance (PDI)?",
+    question_pt: "Qual é a principal finalidade de uma Personal Developer Instance (PDI)?",
     options: [
-      "It is the customer's production environment for a single developer",
-      "An independent instance where developers and others may install, configure, develop and learn",
-      "A read-only clone of production used for reporting",
-      "An instance used exclusively for User Acceptance Testing",
+      "Hosting the customer's production environment for a single developer",
+      "Giving developers an independent instance to configure, build and learn",
+      "Providing a read-only clone of production that is used for reporting",
+      "Running User Acceptance Testing before each release goes to production",
+    ],
+    options_pt: [
+      "Hospedar o ambiente de produção do cliente para um único desenvolvedor",
+      "Dar aos desenvolvedores uma instância independente para configurar, criar e aprender",
+      "Fornecer um clone somente leitura da produção, usado para relatórios",
+      "Executar os testes de aceitação do usuário antes de cada release ir para produção",
     ],
     correct: 1,
     explanation:
@@ -86,11 +114,18 @@ export const instanceConfigurationQuestions: Question[] = [
     type: "single",
     question:
       "Which of the following is an example of CONFIGURATION rather than customization?",
+    question_pt: "Qual das opções a seguir é um exemplo de CONFIGURAÇÃO, e não de customização?",
     options: [
       "Enhancing a portal widget to display lists with complex access controls",
       "Adding a table for special billing requirements",
       "Extending a table for a new hardware class",
       "Writing a script include to calculate a custom SLA",
+    ],
+    options_pt: [
+      "Aprimorar um widget de portal para exibir listas com controles de acesso complexos",
+      "Adicionar uma tabela para requisitos especiais de faturamento",
+      "Estender uma tabela para uma nova classe de hardware",
+      "Escrever um script include para calcular um SLA personalizado",
     ],
     correct: 2,
     explanation:
@@ -105,12 +140,20 @@ export const instanceConfigurationQuestions: Question[] = [
     type: "multiple",
     question:
       "Some changes require SPECIAL HANDLERS in update sets because they represent information stored across multiple tables. Which of the following are tracked with special handlers? (Choose 4)",
+    question_pt: "Algumas alterações exigem HANDLERS ESPECIAIS em update sets porque representam informações armazenadas em várias tabelas. Quais das seguintes são rastreadas com handlers especiais? (Escolha 4)",
     options: [
       "Form sections",
       "Choice lists",
       "Incident records",
       "Field labels",
       "System dictionary entries",
+    ],
+    options_pt: [
+      "Seções de formulário",
+      "Listas de escolha",
+      "Registros de incident",
+      "Rótulos de campos",
+      "Entradas do dicionário do sistema",
     ],
     correct: [0, 1, 3, 4],
     explanation:
@@ -125,9 +168,10 @@ export const instanceConfigurationQuestions: Question[] = [
     type: "single",
     question:
       "You want to update the logo, colors, fonts and corner shapes of your ServiceNow instance in an upgrade-safe way. Which tool should you use?",
+    question_pt: "Você quer atualizar o logotipo, as cores, as fontes e o formato dos cantos da sua instância do ServiceNow de forma segura para upgrades. Qual ferramenta deve usar?",
     options: [
       "CSS customization in UI Scripts",
-      "Theme Builder (All > Now Experience Framework > Theme Management > Theme Builder)",
+      "Theme Builder",
       "System Properties > UI Properties",
       "Form Builder",
     ],
@@ -144,6 +188,7 @@ export const instanceConfigurationQuestions: Question[] = [
     type: "single",
     question:
       "Where do you personalize the banner image and instance logo for your company?",
+    question_pt: "Onde você personaliza a imagem do banner e o logotipo da instância da sua empresa?",
     options: [
       "All > System Properties > My Company",
       "All > System Definition > Dictionary",
@@ -163,6 +208,7 @@ export const instanceConfigurationQuestions: Question[] = [
     type: "single",
     question:
       "Where do you go to configure basic user settings such as Display, Accessibility, Notifications, Debugging, Language & Region and User Experience?",
+    question_pt: "Onde você configura opções básicas do usuário, como Display, Accessibility, Notifications, Debugging, Language & Region e User Experience?",
     options: [
       "All > System Properties > Basic Configuration",
       "The User menu > Preferences",
@@ -182,11 +228,18 @@ export const instanceConfigurationQuestions: Question[] = [
     type: "single",
     question:
       "Not all system properties appear under the System Properties categories in the All menu. How do you view the COMPLETE list of properties?",
+    question_pt: "Nem todas as propriedades de sistema aparecem nas categorias de System Properties no menu All. Como ver a lista COMPLETA de propriedades?",
     options: [
-      "Navigate to sys_properties.list in the Filter navigator",
-      "Navigate to All > System Definition > Tables",
-      "Open the Application Manager",
+      "Enter sys_properties.list in the Filter navigator",
+      "Navigate to All > System Definition > Tables and open the Properties tab",
+      "Open the Application Manager and select All Properties",
       "Run the Property Scanner in Security Center",
+    ],
+    options_pt: [
+      "Digitar sys_properties.list no Filter navigator",
+      "Navegar até All > System Definition > Tables e abrir a aba Properties",
+      "Abrir o Application Manager e selecionar All Properties",
+      "Executar o Property Scanner no Security Center",
     ],
     correct: 0,
     explanation:
@@ -201,11 +254,18 @@ export const instanceConfigurationQuestions: Question[] = [
     type: "single",
     question:
       "Which statement correctly distinguishes an Application from a Plugin?",
+    question_pt: "Qual afirmação diferencia corretamente uma Application de um Plugin?",
     options: [
-      "Applications are exclusively developed by ServiceNow; plugins may be developed by partners",
-      "Applications are available from store.servicenow.com or the Application Manager and may be developed by ServiceNow or its Partners; plugins are exclusively developed by ServiceNow and are only available through the All menu",
-      "Plugins are always shipped in a custom application scope; applications are always Global",
+      "Applications are developed exclusively by ServiceNow; plugins may also be developed by its partners",
+      "Applications may come from ServiceNow or partners; plugins are developed only by ServiceNow",
+      "Plugins are always shipped in a custom application scope; applications are always in the Global scope",
       "Plugins are always larger bundles than applications",
+    ],
+    options_pt: [
+      "Applications são desenvolvidas exclusivamente pelo ServiceNow; plugins também podem ser desenvolvidos por parceiros",
+      "Applications podem vir do ServiceNow ou de parceiros; plugins são desenvolvidos somente pelo ServiceNow",
+      "Plugins sempre são entregues em um application scope próprio; applications sempre estão no escopo Global",
+      "Plugins são sempre pacotes maiores do que applications",
     ],
     correct: 1,
     explanation:
@@ -220,11 +280,18 @@ export const instanceConfigurationQuestions: Question[] = [
     type: "single",
     question:
       "An administrator activated a plugin in a development instance and now wants to remove it. What is true?",
+    question_pt: "Um administrador ativou um plugin em uma instância de desenvolvimento e agora quer removê-lo. O que é verdade?",
     options: [
-      "Plugins can be deactivated from the Application Manager at any time",
-      "Once a plugin is activated it cannot be disabled or deactivated; administrators can only hide or restrict functionality through roles and ACLs, or use rollback contexts if supported",
-      "Plugins are automatically deactivated when the instance is cloned",
-      "Only ServiceNow Support can deactivate a plugin within 24 hours",
+      "It can be deactivated at any time from the Application Manager by an admin",
+      "It cannot be deactivated; access can only be restricted by roles and ACLs",
+      "It is deactivated automatically the next time the instance is cloned",
+      "It can only be deactivated by ServiceNow Support, within the first 24 hours",
+    ],
+    options_pt: [
+      "Pode ser desativado a qualquer momento por um admin no Application Manager",
+      "Não pode ser desativado; só é possível restringir o acesso por roles e ACLs",
+      "É desativado automaticamente na próxima vez que a instância for clonada",
+      "Só pode ser desativado pelo Suporte do ServiceNow, nas primeiras 24 horas",
     ],
     correct: 1,
     explanation:
@@ -239,11 +306,18 @@ export const instanceConfigurationQuestions: Question[] = [
     type: "single",
     question:
       "What is the rule for activating plugins in a PRODUCTION instance?",
+    question_pt: "Qual é a regra para ativar plugins em uma instância de PRODUÇÃO?",
     options: [
       "Any administrator may activate published plugins directly in production",
-      "Plugins cannot be activated directly in a production instance — test in non-production first, then request production activation via Now Support",
-      "Plugins can be activated in production only during a maintenance window",
-      "Production plugin activation requires only the security_admin role",
+      "Test in non-production, then request activation through Now Support",
+      "Activate them directly in production, but only during a maintenance window",
+      "Elevate to security_admin, then activate them directly in production",
+    ],
+    options_pt: [
+      "Qualquer administrador pode ativar plugins publicados diretamente em produção",
+      "Testar em não produção e depois solicitar a ativação pelo Now Support",
+      "Ativá-los diretamente em produção, mas somente durante uma janela de manutenção",
+      "Elevar para security_admin e então ativá-los diretamente em produção",
     ],
     correct: 1,
     explanation:
@@ -258,11 +332,18 @@ export const instanceConfigurationQuestions: Question[] = [
     type: "single",
     question:
       "What is demo data in the context of plugin activation?",
+    question_pt: "O que são dados de demonstração (demo data) no contexto da ativação de plugins?",
     options: [
-      "A read-only snapshot of production data",
-      "Sample records that showcase the plugin's features and common use cases, recommended when installing on a development or test instance",
-      "The audit history generated during activation",
-      "A licence file required to activate the plugin",
+      "A read-only snapshot of production data used to test the plugin",
+      "Sample records that showcase the plugin's features and use cases",
+      "The audit history generated while the plugin is being activated",
+      "A license file that must be uploaded to activate the plugin",
+    ],
+    options_pt: [
+      "Uma cópia somente leitura dos dados de produção usada para testar o plugin",
+      "Registros de exemplo que mostram os recursos e casos de uso do plugin",
+      "O histórico de auditoria gerado enquanto o plugin é ativado",
+      "Um arquivo de licença que precisa ser enviado para ativar o plugin",
     ],
     correct: 1,
     explanation:
@@ -277,11 +358,18 @@ export const instanceConfigurationQuestions: Question[] = [
     type: "single",
     question:
       "You try to edit a Business Rule and the platform prompts you to change the application scope. Why?",
+    question_pt: "Você tenta editar uma Business Rule e a plataforma pede que você mude o application scope. Por quê?",
     options: [
-      "The record is locked by another user",
-      "Application scoping restricts access to an application's files and data — you must be in the correct scope before you can modify its artifacts",
-      "Business Rules can only be edited in the Global scope",
-      "Your admin role has expired and must be elevated",
+      "The record is locked because another administrator is editing it",
+      "An application's files can only be modified from within its scope",
+      "Business Rules can only be created and edited in the Global scope",
+      "Your admin role has expired and must be elevated once again",
+    ],
+    options_pt: [
+      "O registro está bloqueado porque outro administrador o está editando",
+      "Os arquivos de uma aplicação só podem ser modificados dentro do escopo dela",
+      "Business Rules só podem ser criadas e editadas no escopo Global",
+      "Sua role admin expirou e precisa ser elevada novamente",
     ],
     correct: 1,
     explanation:
@@ -296,11 +384,18 @@ export const instanceConfigurationQuestions: Question[] = [
     type: "multiple",
     question:
       "What does application scope ENSURE? (Choose 3)",
+    question_pt: "O que o application scope GARANTE? (Escolha 3)",
     options: [
       "A scoped application does not interrupt core business services",
       "Other applications cannot interfere with its functioning unless explicitly permitted",
       "Naming conflicts are prevented through a unique namespace identifier",
       "Scoped applications are automatically included in every update set",
+    ],
+    options_pt: [
+      "Uma aplicação com escopo não interrompe os serviços centrais do negócio",
+      "Outras aplicações não podem interferir no seu funcionamento, a menos que isso seja explicitamente permitido",
+      "Conflitos de nome são evitados por meio de um identificador de namespace único",
+      "Aplicações com escopo são incluídas automaticamente em todos os update sets",
     ],
     correct: [0, 1, 2],
     explanation:
@@ -315,11 +410,18 @@ export const instanceConfigurationQuestions: Question[] = [
     type: "single",
     question:
       "By default, what scope do custom applications have, and what is the recommendation for new table creation?",
+    question_pt: "Por padrão, qual escopo as aplicações personalizadas têm e qual é a recomendação para criar novas tabelas?",
     options: [
-      "Global scope by default; new tables should stay Global",
-      "Private (scoped) by default; use scoped apps for new table creation and consider transitioning old global apps to scoped apps over time",
-      "Private by default, but tables must always be created in Global to be reportable",
-      "Applications have no scope until an update set is committed",
+      "Global scope by default; new tables should also be created in the Global scope",
+      "Private scope by default; new tables should be created in scoped apps",
+      "Private scope by default; new tables must be created in Global to be reportable",
+      "No scope by default; the scope is assigned when an update set is committed",
+    ],
+    options_pt: [
+      "Escopo Global por padrão; novas tabelas também devem ser criadas no escopo Global",
+      "Escopo privado por padrão; novas tabelas devem ser criadas em aplicações com escopo",
+      "Escopo privado por padrão; novas tabelas devem ser criadas no Global para gerar relatórios",
+      "Sem escopo por padrão; o escopo é atribuído quando um update set recebe commit",
     ],
     correct: 1,
     explanation:
@@ -334,6 +436,7 @@ export const instanceConfigurationQuestions: Question[] = [
     type: "single",
     question:
       "A custom table created inside a scoped application receives which name prefix?",
+    question_pt: "Uma tabela personalizada criada dentro de uma aplicação com escopo recebe qual prefixo no nome?",
     options: [
       "u_",
       "x_",
@@ -353,6 +456,7 @@ export const instanceConfigurationQuestions: Question[] = [
     type: "single",
     question:
       "Which system property controls whether the Insert and Insert and Stay UI actions are shown on task-derived forms?",
+    question_pt: "Qual propriedade de sistema controla se as UI actions Insert e Insert and Stay são exibidas em formulários derivados de task?",
     options: [
       "glide.ui.focus_first_element",
       "glide.ui.show_template_bar",
@@ -372,6 +476,7 @@ export const instanceConfigurationQuestions: Question[] = [
     type: "single",
     question:
       "Which system property is set to admin so that users with the itil role can no longer personalize forms?",
+    question_pt: "Qual propriedade de sistema é definida como admin para que usuários com a role itil não possam mais personalizar formulários?",
     options: [
       "glide.ui.personalize_form.role",
       "glide.ui.form.personalize",
@@ -391,11 +496,18 @@ export const instanceConfigurationQuestions: Question[] = [
     type: "single",
     question:
       "A student instance has been inactive for over four hours. What happens and what must the user do?",
+    question_pt: "Uma instância de aluno está inativa há mais de quatro horas. O que acontece e o que o usuário deve fazer?",
     options: [
-      "The instance is deleted and must be re-provisioned",
-      "The instance goes into hibernation; selecting the Wake button starts the waking process, which takes approximately 10–15 minutes",
-      "The instance switches to read-only mode until an admin logs in",
-      "Nothing happens — instances never hibernate",
+      "It is deleted; the user must request a new instance and import a backup",
+      "It hibernates; the user selects Wake and waits a few minutes",
+      "It becomes read-only; the user must wait until an administrator logs in",
+      "Nothing happens; instances stay active and never hibernate",
+    ],
+    options_pt: [
+      "É excluída; o usuário deve solicitar uma nova instância e importar um backup",
+      "Entra em hibernação; o usuário seleciona Wake e aguarda alguns minutos",
+      "Fica somente leitura; o usuário deve esperar um administrador fazer login",
+      "Nada acontece; as instâncias ficam ativas e nunca hibernam",
     ],
     correct: 1,
     explanation:
@@ -410,11 +522,12 @@ export const instanceConfigurationQuestions: Question[] = [
     type: "single",
     question:
       "Which three security modules do System Administrators typically use to manage instance security settings?",
+    question_pt: "Quais três módulos de segurança os System Administrators normalmente usam para gerenciar as configurações de segurança da instância?",
     options: [
-      "All > System Properties > Security; All > System Security > Access Control (ACL); All > System Security > High Security Settings",
-      "All > System Definition > Dictionary; All > System Policy > Rules; All > User Administration > Roles",
-      "All > Admin Center > Application Manager; All > Security Center; All > System Logs",
-      "All > System Update Sets; All > System Import Sets; All > System Diagnostics",
+      "System Properties > Security; System Security > Access Control (ACL); High Security Settings",
+      "System Definition > Dictionary; System Policy > Rules; User Administration > Roles",
+      "Admin Center > Application Manager; Security Center > Metrics; System Logs > Transactions",
+      "System Update Sets > Local; System Import Sets > Load Data; System Diagnostics > Stats",
     ],
     correct: 0,
     explanation:

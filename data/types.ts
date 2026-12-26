@@ -20,6 +20,6 @@ export interface Question {
   correct: number | number[]; // index(es) of correct answer(s)
   explanation: string;
   explanation_pt: string;
-  /** SNAF slide deck this question was derived from (module / section). */
+  /** Where to revise this: SNAF slide deck or Welcome to ServiceNow module. */
   source?: string;
 }

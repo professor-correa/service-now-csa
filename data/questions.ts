@@ -1,6 +1,7 @@
 import { Question, Domain } from "./types";
 import { snafQuestions } from "./snaf";
 import { scenarioQuestions } from "./scenarios";
+import { welcomeQuestions } from "./welcome";
 
 export type { Question, Domain, QuestionType } from "./types";
 
@@ -2404,7 +2405,7 @@ const baseQuestions: Question[] = [
  * Full question bank = original bank + questions derived from the official
  * ServiceNow Administration Fundamentals (SNAF) slide decks.
  */
-export const questions: Question[] = [...baseQuestions, ...snafQuestions, ...scenarioQuestions];
+export const questions: Question[] = [...baseQuestions, ...snafQuestions, ...scenarioQuestions, ...welcomeQuestions];
 
 /** Only the questions written directly from the SNAF slides. */
 export const slideQuestions: Question[] = snafQuestions;

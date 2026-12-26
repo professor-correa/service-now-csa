@@ -13,9 +13,10 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "Which module contains the definitions for EVERY field in ALL tables of the instance?",
+    question_pt: "Qual módulo contém as definições de TODOS os campos de TODAS as tabelas da instância?",
     options: [
       "System Definition > Tables",
-      "System Definition > Dictionary (System Dictionary)",
+      "System Definition > Dictionary",
       "System Definition > Number Maintenance",
       "System Security > Access Control",
     ],
@@ -32,6 +33,7 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "The user-friendly term 'Location' on the sys_user form corresponds to which field NAME in the database?",
+    question_pt: "O termo amigável 'Location' no formulário sys_user corresponde a qual NOME de campo no banco de dados?",
     options: ["location", "city", "u_location", "sys_location"],
     correct: 1,
     explanation:
@@ -46,11 +48,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "What does a reference field actually STORE, and what is its limitation?",
+    question_pt: "O que um campo reference realmente ARMAZENA e qual é sua limitação?",
     options: [
       "The display value of the referenced record; it can point to any table",
-      "The sys_id of a record from another table; a reference field can only refer to records from ONE specific table",
-      "A copy of the referenced record; it must be refreshed manually",
-      "A URL to the referenced record; it works only inside the same application scope",
+      "The sys_id of the referenced record; it can point to only one table",
+      "A copy of the referenced record; it has to be refreshed manually",
+      "A URL to the referenced record; it works only inside the same scope",
+    ],
+    options_pt: [
+      "O display value do registro referenciado; pode apontar para qualquer tabela",
+      "O sys_id do registro referenciado; pode apontar para apenas uma tabela",
+      "Uma cópia do registro referenciado; precisa ser atualizada manualmente",
+      "Uma URL do registro referenciado; só funciona dentro do mesmo escopo",
     ],
     correct: 1,
     explanation:
@@ -65,11 +74,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "multiple",
     question:
       "Which field types are used to manage ONE-TO-MANY relationships? (Choose 3)",
+    question_pt: "Quais tipos de campo são usados para gerenciar relacionamentos UM-PARA-MUITOS? (Escolha 3)",
     options: [
       "Reference fields",
       "Glide List",
       "Document ID fields",
       "Many-to-many collection tables",
+    ],
+    options_pt: [
+      "Campos Reference",
+      "Glide List",
+      "Campos Document ID",
+      "Tabelas de coleção muitos-para-muitos",
     ],
     correct: [0, 1, 2],
     explanation:
@@ -84,11 +100,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "Groups can have many roles and roles can be assigned to many groups. What kind of table relationship is this, and how do you recognize such a table?",
+    question_pt: "Grupos podem ter muitas roles e roles podem ser atribuídas a muitos grupos. Que tipo de relacionamento é esse e como reconhecer uma tabela assim?",
     options: [
-      "One-to-many; the table has a single reference field",
-      "Many-to-many; when you create a new record on the table you simply see two reference fields to populate",
-      "Extension; the table extends both parents",
+      "One-to-many; the table holds a single reference field to populate",
+      "Many-to-many; the table holds two reference fields to populate",
+      "Extension; the table inherits all of the fields of both parents",
       "Database view; the table joins the two tables for reporting",
+    ],
+    options_pt: [
+      "Um-para-muitos; a tabela tem um único campo reference para preencher",
+      "Muitos-para-muitos; a tabela tem dois campos reference para preencher",
+      "Extensão; a tabela herda todos os campos de ambos os pais",
+      "Database view; a tabela une as duas tabelas para relatórios",
     ],
     correct: 1,
     explanation:
@@ -103,11 +126,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "What are Database Views used for in ServiceNow?",
+    question_pt: "Para que servem as Database Views no ServiceNow?",
     options: [
-      "To restrict which fields a role can read",
-      "For REPORTING — they define table joins, for example joining Incident with Metric Definition and Metric Instance",
-      "To store imported data before transformation",
+      "To restrict which fields of a table each role can read",
+      "To join tables together for reporting purposes",
+      "To store the imported data before it is transformed",
       "To create a new physical table with copied data",
+    ],
+    options_pt: [
+      "Restringir quais campos de uma tabela cada role pode ler",
+      "Unir tabelas para fins de relatório",
+      "Armazenar os dados importados antes de serem transformados",
+      "Criar uma nova tabela física com dados copiados",
     ],
     correct: 1,
     explanation:
@@ -122,11 +152,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "The Incident table extends the Task table. Which statement is correct?",
+    question_pt: "A tabela Incident estende a tabela Task. Qual afirmação está correta?",
     options: [
-      "Task is the child class and Incident is the parent class",
-      "Incident is the child class; it inherits the fields of Task and can add fields unique to itself, such as Caller",
-      "Incident and Task are siblings sharing a common parent",
-      "Incident duplicates the Task fields but does not inherit changes",
+      "Task is the child class and inherits the fields of the Incident table",
+      "Incident is the child class and inherits the fields of the Task table",
+      "Incident and Task are sibling classes that share a common parent table",
+      "Incident copies the Task fields once but does not inherit later changes",
+    ],
+    options_pt: [
+      "Task é a classe filha e herda os campos da tabela Incident",
+      "Incident é a classe filha e herda os campos da tabela Task",
+      "Incident e Task são classes irmãs que compartilham uma tabela pai",
+      "Incident copia os campos de Task uma vez, mas não herda alterações posteriores",
     ],
     correct: 1,
     explanation:
@@ -141,11 +178,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "How would you distinguish a BASE class table from a PARENT class table?",
+    question_pt: "Como diferenciar uma tabela BASE class de uma tabela PARENT class?",
     options: [
-      "Base tables always have tables extended from them; parent tables do not",
-      "A base class table is not extended from another table (it has no parent); a parent class table has child tables extending from it but may itself extend another table",
-      "Base tables are custom; parent tables are core",
-      "Base tables cannot be extended",
+      "Base tables always have child tables; parent tables never have child tables",
+      "Base tables do not extend another table; parent tables have child tables",
+      "Base tables are always custom tables; parent tables are always core tables",
+      "Base tables cannot be extended; parent tables can be extended only once",
+    ],
+    options_pt: [
+      "Tabelas base sempre têm tabelas filhas; tabelas parent nunca têm tabelas filhas",
+      "Tabelas base não estendem outra tabela; tabelas parent têm tabelas filhas",
+      "Tabelas base são sempre customizadas; tabelas parent são sempre core",
+      "Tabelas base não podem ser estendidas; tabelas parent só podem ser estendidas uma vez",
     ],
     correct: 1,
     explanation:
@@ -160,11 +204,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "You see a table named u_team_celebrations. What does this tell you?",
+    question_pt: "Você vê uma tabela chamada u_team_celebrations. O que isso indica?",
     options: [
       "It is a core table shipped with the platform",
       "It is a CUSTOM table created in the GLOBAL application scope",
       "It is a custom table created in a scoped application",
       "It is a many-to-many relationship table",
+    ],
+    options_pt: [
+      "É uma tabela core entregue com a plataforma",
+      "É uma tabela CUSTOMIZADA criada no application scope GLOBAL",
+      "É uma tabela customizada criada em uma aplicação com escopo",
+      "É uma tabela de relacionamento muitos-para-muitos",
     ],
     correct: 1,
     explanation:
@@ -179,9 +230,16 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "Which tool provides a GRAPHICAL representation of the tables related to a specific table, and which roles are required to use it?",
+    question_pt: "Qual ferramenta fornece uma representação GRÁFICA das tabelas relacionadas a uma tabela específica e quais roles são necessárias para usá-la?",
     options: [
       "Schema Map; personalize_dictionary or admin",
       "Dependency View; itil or asset",
+      "CI Class Manager; cmdb_read",
+      "Table Builder; personalize_list",
+    ],
+    options_pt: [
+      "Schema Map; personalize_dictionary ou admin",
+      "Dependency View; itil ou asset",
       "CI Class Manager; cmdb_read",
       "Table Builder; personalize_list",
     ],
@@ -198,6 +256,7 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "Where would an administrator change the prefix of Problem record numbers from PRB to PRBLM?",
+    question_pt: "Onde um administrador alteraria o prefixo dos números de registros de Problem de PRB para PRBLM?",
     options: [
       "All > System Definition > Number Maintenance",
       "All > System Definition > Dictionary",
@@ -217,11 +276,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "When is table extension available, and what should you check before relying on it?",
+    question_pt: "Quando a extensão de tabelas está disponível e o que você deve verificar antes de contar com ela?",
     options: [
-      "Extension can be applied to any table at any time",
-      "Extension is only available when CREATING a new table, and not all tables are extensible",
-      "Extension can only be done through an update set",
-      "Extension requires the security_admin role",
+      "At any time, for any table; no check is needed beforehand",
+      "Only when creating a table; check that the parent is extensible",
+      "Only through an update set; check that the set is marked Complete",
+      "Only after elevating to security_admin; check the table's ACLs first",
+    ],
+    options_pt: [
+      "A qualquer momento, para qualquer tabela; nenhuma verificação é necessária",
+      "Somente ao criar uma tabela; verifique se a tabela pai é extensível",
+      "Somente por um update set; verifique se ele está marcado como Complete",
+      "Somente após elevar para security_admin; verifique antes as ACLs da tabela",
     ],
     correct: 1,
     explanation:
@@ -238,11 +304,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "multiple",
     question:
       "ServiceNow provides multiple LAYERS of security before a user can perform CRUD operations on a table. Which are they? (Choose 3)",
+    question_pt: "O ServiceNow oferece várias CAMADAS de segurança antes que um usuário possa executar operações CRUD em uma tabela. Quais são? (Escolha 3)",
     options: [
       "Users, Groups and Roles (authentication and role assignment)",
       "Application and module access controlled by roles",
       "Access control via system properties and table/field ACLs",
       "Update set previews",
+    ],
+    options_pt: [
+      "Users, Groups e Roles (autenticação e atribuição de roles)",
+      "Acesso a aplicações e módulos controlado por roles",
+      "Controle de acesso por propriedades de sistema e ACLs de tabela/campo",
+      "Previews de update set",
     ],
     correct: [0, 1, 2],
     explanation:
@@ -257,11 +330,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "An administrator with the admin role opens an ACL record but cannot edit it and sees no New button. What must they do?",
+    question_pt: "Um administrador com a role admin abre um registro de ACL, mas não consegue editá-lo e não vê o botão New. O que ele deve fazer?",
     options: [
-      "Ask ServiceNow Support to unlock the ACL table",
-      "Open the user menu, select Elevate role, choose security_admin and select Update",
-      "Switch the application scope to Global",
-      "Activate the High Security plugin",
+      "Ask ServiceNow Support to unlock the ACL table for editing",
+      "Use Elevate role in the user menu and select security_admin",
+      "Use the scope picker to switch the application scope to Global",
+      "Activate the High Security plugin in the Application Manager",
+    ],
+    options_pt: [
+      "Pedir ao Suporte do ServiceNow que desbloqueie a tabela de ACLs para edição",
+      "Usar Elevate role no user menu e selecionar security_admin",
+      "Usar o seletor de escopo para mudar o application scope para Global",
+      "Ativar o plugin High Security no Application Manager",
     ],
     correct: 1,
     explanation:
@@ -276,11 +356,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "How long do elevated privileges last?",
+    question_pt: "Quanto tempo duram os privilégios elevados?",
     options: [
-      "24 hours from elevation",
-      "Only for the duration of your user session — they end at session timeout, logout, or when you end the session, which includes 'Impersonate user'",
+      "For 24 hours, counted from the moment of elevation",
+      "Only for the duration of the user session",
       "Until the next instance upgrade",
       "Permanently, once granted by an administrator",
+    ],
+    options_pt: [
+      "Por 24 horas, contadas a partir da elevação",
+      "Somente durante a sessão do usuário",
+      "Até o próximo upgrade da instância",
+      "Permanentemente, uma vez concedidos por um administrador",
     ],
     correct: 1,
     explanation:
@@ -295,11 +382,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "In the base system, who inherently has the security_admin role?",
+    question_pt: "No sistema base, quem possui inerentemente a role security_admin?",
     options: [
-      "Every user granted the admin role",
-      "Only the default System Administrator; other admins must be explicitly granted security_admin",
+      "Every user who has been granted the admin role",
+      "Only the default System Administrator",
       "Every member of the ServiceNow Administrators group",
       "No one — it must be requested from ServiceNow",
+    ],
+    options_pt: [
+      "Todo usuário que recebeu a role admin",
+      "Somente o System Administrator padrão",
+      "Todos os membros do grupo ServiceNow Administrators",
+      "Ninguém — ela deve ser solicitada ao ServiceNow",
     ],
     correct: 1,
     explanation:
@@ -314,11 +408,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "At which levels can an access control be set?",
+    question_pt: "Em quais níveis um access control pode ser definido?",
     options: [
-      "Row-level (access to the record) and/or column-level (access to the field)",
+      "Row level and/or column level",
       "Application-level and portal-level",
       "Instance-level and database-level",
       "Role-level and group-level",
+    ],
+    options_pt: [
+      "Nível de linha e/ou nível de coluna",
+      "Nível de aplicação e nível de portal",
+      "Nível de instância e nível de banco de dados",
+      "Nível de role e nível de grupo",
     ],
     correct: 0,
     explanation:
@@ -333,12 +434,20 @@ export const databaseSecurityQuestions: Question[] = [
     type: "multiple",
     question:
       "Besides CRUD, which ServiceNow-SPECIFIC operations can be restricted by Access Control rules? (Choose 4)",
+    question_pt: "Além de CRUD, quais operações ESPECÍFICAS do ServiceNow podem ser restringidas por regras de Access Control? (Escolha 4)",
     options: [
       "Execute (running scripts on a record or UI page)",
       "Edit_ci_relations (defining relationships between CMDB tables)",
       "Save_as_template (which fields are saved when a template is created)",
       "Personalize_choices (right-click a choice field and Configure Choices)",
       "Impersonate (acting as another user)",
+    ],
+    options_pt: [
+      "Execute (executar scripts em um registro ou UI page)",
+      "Edit_ci_relations (definir relacionamentos entre tabelas do CMDB)",
+      "Save_as_template (quais campos são salvos quando um template é criado)",
+      "Personalize_choices (clicar com o botão direito em um campo choice e usar Configure Choices)",
+      "Impersonate (agir como outro usuário)",
     ],
     correct: [0, 1, 2, 3],
     explanation:
@@ -353,11 +462,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "How many access control rules are created by default when a CUSTOM table is created, and what else is created?",
+    question_pt: "Quantas regras de access control são criadas por padrão quando uma tabela CUSTOMIZADA é criada e o que mais é criado?",
     options: [
-      "Two rules (read and write), plus a group",
-      "Four rules (create, delete, read, write), plus a role associated with them",
-      "One wildcard rule, plus a user criteria record",
+      "Two rules (read and write), plus a group that is assigned to them",
+      "Four rules (create, delete, read, write), plus a role",
+      "One wildcard rule (*), plus a user criteria record for the table",
       "None — ACLs must always be created manually",
+    ],
+    options_pt: [
+      "Duas regras (read e write), mais um grupo associado a elas",
+      "Quatro regras (create, delete, read, write), mais uma role",
+      "Uma regra curinga (*), mais um registro de user criteria para a tabela",
+      "Nenhuma — ACLs sempre devem ser criadas manualmente",
     ],
     correct: 1,
     explanation:
@@ -372,11 +488,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "multiple",
     question:
       "Each access control rule specifies three things. Which are they? (Choose 3)",
+    question_pt: "Cada regra de access control especifica três coisas. Quais são? (Escolha 3)",
     options: [
       "A valid operation — a valid action the system can take (CRUD)",
       "The object being secured (table, or table AND field)",
       "The permissions required to access the object (roles, conditional expressions, scripts)",
       "The update set that will carry the rule",
+    ],
+    options_pt: [
+      "Uma operação válida — uma ação válida que o sistema pode executar (CRUD)",
+      "O objeto que está sendo protegido (tabela, ou tabela E campo)",
+      "As permissões exigidas para acessar o objeto (roles, expressões condicionais, scripts)",
+      "O update set que vai transportar a regra",
     ],
     correct: [0, 1, 2],
     explanation:
@@ -391,6 +514,7 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "Which ACL rule type is evaluated FIRST and controls whether the user can access the table at all?",
+    question_pt: "Qual tipo de regra de ACL é avaliado PRIMEIRO e controla se o usuário pode acessar a tabela?",
     options: ["table.field", "table.*", "table.--None--", "parent_table.*"],
     correct: 2,
     explanation:
@@ -405,11 +529,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "What is the correct EVALUATION ORDER of ACL rule types?",
+    question_pt: "Qual é a ORDEM DE AVALIAÇÃO correta dos tipos de regra de ACL?",
     options: [
       "table.* → table.field → table.--None--",
-      "table.--None-- → table.field (if it exists, overrides the wildcard) → table.* (all remaining fields)",
+      "table.--None-- → table.field → table.*",
       "table.field → table.--None-- → table.*",
-      "All three are evaluated simultaneously and any pass grants access",
+      "All three are evaluated at once and any pass grants access",
+    ],
+    options_pt: [
+      "table.* → table.field → table.--None--",
+      "table.--None-- → table.field → table.*",
+      "table.field → table.--None-- → table.*",
+      "As três são avaliadas ao mesmo tempo e qualquer aprovação concede acesso",
     ],
     correct: 1,
     explanation:
@@ -424,11 +555,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "A user passes the field-level ACL for incident.short_description but FAILS the incident table-level rule. What is the result?",
+    question_pt: "Um usuário passa na ACL de campo de incident.short_description, mas NÃO passa na regra em nível de tabela de incident. Qual é o resultado?",
     options: [
       "The user can read short_description but no other field",
-      "The user is denied access to ALL fields in the table — the table rule must pass first",
+      "The user is denied access to all fields in the table",
       "The user is granted access because one rule passed",
       "The system falls back to the parent table rule and grants access",
+    ],
+    options_pt: [
+      "O usuário pode ler short_description, mas nenhum outro campo",
+      "O acesso do usuário a todos os campos da tabela é negado",
+      "O usuário recebe acesso porque uma regra passou",
+      "O sistema recorre à regra da tabela pai e concede acesso",
     ],
     correct: 1,
     explanation:
@@ -443,11 +581,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "Which statement about Deny Unless and Allow If decision types is correct?",
+    question_pt: "Qual afirmação sobre os tipos de decisão Deny Unless e Allow If está correta?",
     options: [
-      "Allow If rules are evaluated first; Deny Unless rules only run if no Allow rule matched",
-      "Deny Unless rules are evaluated FIRST and are more restrictive; Allow rules are only evaluated when there are no matching deny ACLs, or when the user satisfies the criteria for ALL matching deny ACLs",
+      "Allow If rules are evaluated first; Deny Unless rules run only if no Allow rule matched",
+      "Deny Unless rules are evaluated first and are more restrictive than Allow If rules",
       "Both types are evaluated at the same time and the most permissive wins",
       "Deny Unless rules apply only to fields; Allow If rules apply only to tables",
+    ],
+    options_pt: [
+      "Regras Allow If são avaliadas primeiro; Deny Unless só roda se nenhuma regra Allow corresponder",
+      "Regras Deny Unless são avaliadas primeiro e são mais restritivas que as regras Allow If",
+      "Ambos os tipos são avaliados ao mesmo tempo e o mais permissivo prevalece",
+      "Regras Deny Unless se aplicam apenas a campos; regras Allow If, apenas a tabelas",
     ],
     correct: 1,
     explanation:
@@ -462,11 +607,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "On the Access Control form, what is the difference between 'Applies to' and 'Data Condition'?",
+    question_pt: "No formulário de Access Control, qual é a diferença entre 'Applies to' e 'Data Condition'?",
     options: [
-      "They are two names for the same condition builder",
-      "'Applies to' acts as a top-level record gatekeeper (only records meeting the condition have the ACL applied); 'Data Condition' evaluates specific field values once the ACL is triggered",
-      "'Applies to' evaluates field values; 'Data Condition' selects the table",
-      "'Applies to' is only used for Deny Unless rules",
+      "They are two names for the same condition builder, kept for backward compatibility",
+      "'Applies to' selects which records the ACL covers; 'Data Condition' checks field values",
+      "'Applies to' checks field values once the ACL runs; 'Data Condition' selects the table",
+      "'Applies to' is only used by Deny Unless rules; 'Data Condition' only by Allow If rules",
+    ],
+    options_pt: [
+      "São dois nomes para o mesmo construtor de condições, mantidos por compatibilidade",
+      "'Applies to' seleciona quais registros a ACL cobre; 'Data Condition' verifica valores de campos",
+      "'Applies to' verifica valores de campos quando a ACL roda; 'Data Condition' seleciona a tabela",
+      "'Applies to' só é usado em regras Deny Unless; 'Data Condition', só em regras Allow If",
     ],
     correct: 1,
     explanation:
@@ -481,11 +633,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "There is a read ACL on sys_user for roles table_admin and table_user, plus a read ACL on sys_user.home_phone granted only to table_admin, and NO sys_user.* rule. What can a user with table_user read?",
+    question_pt: "Existe uma ACL de leitura em sys_user para as roles table_admin e table_user, além de uma ACL de leitura em sys_user.home_phone concedida somente a table_admin, e NENHUMA regra sys_user.*. O que um usuário com table_user pode ler?",
     options: [
-      "All fields including home_phone",
-      "All fields EXCEPT home_phone — granting home_phone explicitly to table_admin removed the table_user access that the --None-- rule had provided",
-      "Nothing, because the field rule denies the whole table",
-      "Only home_phone",
+      "All fields, including home_phone, because the table rule passed",
+      "All fields except home_phone",
+      "No fields, because the field rule denies access to the whole table",
+      "Only home_phone, because it is the only field with its own rule",
+    ],
+    options_pt: [
+      "Todos os campos, inclusive home_phone, porque a regra de tabela passou",
+      "Todos os campos, exceto home_phone",
+      "Nenhum campo, porque a regra de campo nega o acesso à tabela inteira",
+      "Somente home_phone, porque é o único campo com regra própria",
     ],
     correct: 1,
     explanation:
@@ -500,11 +659,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "How do ACL rules defined on a PARENT table behave for tables that extend it?",
+    question_pt: "Como as regras de ACL definidas em uma tabela PAI se comportam nas tabelas que a estendem?",
     options: [
-      "They are ignored by child tables",
-      "ACL rules for parent tables — including rules for fields in a parent table — apply to any table that extends the parent",
-      "They apply only if the child table has no ACLs of its own",
-      "They must be copied manually to each child table",
+      "They are ignored by the child tables, which always need their own ACLs",
+      "They apply to any table that extends the parent, including field rules",
+      "They apply only to records created before the child table was extended",
+      "They must be copied manually to each one of the child tables",
+    ],
+    options_pt: [
+      "São ignoradas pelas tabelas filhas, que sempre precisam de ACLs próprias",
+      "Aplicam-se a qualquer tabela que estenda a tabela pai, inclusive as regras de campo",
+      "Aplicam-se apenas a registros criados antes de a tabela filha ser estendida",
+      "Devem ser copiadas manualmente para cada uma das tabelas filhas",
     ],
     correct: 1,
     explanation:
@@ -519,11 +685,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "What happens if a user does NOT meet the permissions of the first matching access control rule?",
+    question_pt: "O que acontece se um usuário NÃO atender às permissões da primeira regra de access control correspondente?",
     options: [
-      "Access is immediately and permanently denied",
-      "The system evaluates the next matching access control rule in the processing order; only if the user fails all matching rules is access denied",
+      "Access is denied immediately and no other rule is evaluated",
+      "The system evaluates the next matching rule in the order",
       "The system grants read-only access as a fallback",
       "The system prompts the user to elevate their role",
+    ],
+    options_pt: [
+      "O acesso é negado imediatamente e nenhuma outra regra é avaliada",
+      "O sistema avalia a próxima regra correspondente na ordem",
+      "O sistema concede acesso somente leitura como alternativa",
+      "O sistema pede que o usuário eleve sua role",
     ],
     correct: 1,
     explanation:
@@ -538,11 +711,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "Which statement about the admin role and Access Controls is TRUE?",
+    question_pt: "Qual afirmação sobre a role admin e os Access Controls é VERDADEIRA?",
     options: [
-      "Admins are subject to all ACLs like any other user",
-      "Admins can override Access Controls and pass through all role checks, which is why the privilege must be granted carefully",
+      "Admins are subject to every ACL, just like any other user of the instance",
+      "Admins pass through all role checks and can override Access Controls",
       "Admins can only override read ACLs, never write ACLs",
       "Admins must elevate to security_admin to read data protected by ACLs",
+    ],
+    options_pt: [
+      "Admins estão sujeitos a todas as ACLs, como qualquer outro usuário da instância",
+      "Admins passam por todas as verificações de role e podem sobrepor os Access Controls",
+      "Admins só podem sobrepor ACLs de leitura, nunca de escrita",
+      "Admins precisam elevar para security_admin para ler dados protegidos por ACLs",
     ],
     correct: 1,
     explanation:
@@ -559,6 +739,7 @@ export const databaseSecurityQuestions: Question[] = [
     type: "multiple",
     question:
       "Which roles are named as typical permissions required to access CMDB tables and data? (Choose 4)",
+    question_pt: "Quais roles são citadas como permissões típicas exigidas para acessar tabelas e dados do CMDB? (Escolha 4)",
     options: ["asset", "itil", "itil_admin", "cmdb_read", "catalog_admin"],
     correct: [0, 1, 2, 3],
     explanation:
@@ -573,6 +754,7 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "Which CMDB table stores every relationship between a PAIR of configuration items?",
+    question_pt: "Qual tabela do CMDB armazena todos os relacionamentos entre um PAR de configuration items?",
     options: ["cmdb", "cmdb_ci", "cmdb_rel_ci", "cmdb_ci_hardware"],
     correct: 2,
     explanation:
@@ -587,11 +769,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "What is a Configuration Item (CI)?",
+    question_pt: "O que é um Configuration Item (CI)?",
     options: [
-      "Only physical hardware tracked in the asset register",
-      "Any component — tangible or intangible — that needs to be managed to deliver services, such as firewalls, computers, email services and services",
+      "A physical hardware asset that is tracked in the asset register",
+      "Any component that must be managed in order to deliver services",
       "A record on the Task table that describes an infrastructure change",
       "A relationship between two hardware devices",
+    ],
+    options_pt: [
+      "Um ativo físico de hardware controlado no registro de ativos",
+      "Qualquer componente que precisa ser gerenciado para entregar serviços",
+      "Um registro na tabela Task que descreve uma mudança de infraestrutura",
+      "Um relacionamento entre dois dispositivos de hardware",
     ],
     correct: 1,
     explanation:
@@ -606,9 +795,10 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "Which tool displays the entire CMDB class hierarchy in a tree view, with class definitions, attributes and suggested relationships?",
+    question_pt: "Qual ferramenta exibe toda a hierarquia de classes do CMDB em árvore, com definições de classe, atributos e relacionamentos sugeridos?",
     options: [
       "Dependency View",
-      "CI Class Manager (All > Configuration > CI Class Manager)",
+      "CI Class Manager",
       "Schema Map",
       "CMDB Workspace 360",
     ],
@@ -625,11 +815,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "In the CI Class Manager Attributes tab, what is the difference between the Derived and Added tabs?",
+    question_pt: "Na aba Attributes do CI Class Manager, qual é a diferença entre as abas Derived e Added?",
     options: [
-      "Derived shows attributes inherited from PARENT classes; Added shows attributes created specifically for this CI class",
-      "Derived shows calculated fields; Added shows imported fields",
-      "Derived shows deprecated attributes; Added shows new attributes since the last upgrade",
-      "There is no difference — they show the same data sorted differently",
+      "Derived shows attributes inherited from parents; Added shows class-specific ones",
+      "Derived shows attributes calculated by scripts; Added shows imported attributes",
+      "Derived shows deprecated attributes; Added shows those new since the last upgrade",
+      "Derived and Added show the same attributes, but sorted in a different order",
+    ],
+    options_pt: [
+      "Derived mostra atributos herdados dos pais; Added mostra os específicos da classe",
+      "Derived mostra atributos calculados por scripts; Added mostra atributos importados",
+      "Derived mostra atributos obsoletos; Added mostra os novos desde o último upgrade",
+      "Derived e Added mostram os mesmos atributos, mas em ordem diferente",
     ],
     correct: 0,
     explanation:
@@ -644,11 +841,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "Which roles are required to READ and to WRITE class information in the CI Class Manager?",
+    question_pt: "Quais roles são necessárias para LER e para ESCREVER informações de classe no CI Class Manager?",
     options: [
       "Reading: itil; Writing: itil_admin and personalize_dictionary",
-      "Reading: cmdb_read; Writing: admin only",
+      "Reading: cmdb_read; Writing: admin and security_admin",
       "Reading: asset; Writing: security_admin",
-      "Reading: any authenticated user; Writing: itil",
+      "Reading: any authenticated user; Writing: itil and asset",
+    ],
+    options_pt: [
+      "Leitura: itil; Escrita: itil_admin e personalize_dictionary",
+      "Leitura: cmdb_read; Escrita: admin e security_admin",
+      "Leitura: asset; Escrita: security_admin",
+      "Leitura: qualquer usuário autenticado; Escrita: itil e asset",
     ],
     correct: 0,
     explanation:
@@ -663,11 +867,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "What does the Dependency View provide, and how many levels of relationships does it display by default?",
+    question_pt: "O que o Dependency View oferece e quantos níveis de relacionamento ele exibe por padrão?",
     options: [
-      "A list of all CIs in a class; 5 levels",
-      "An interactive graphical interface visualizing relationships between CIs, starting from a root CI; three levels of relationships upstream and downstream by default",
-      "A report of CI health scores; one level",
-      "A schema of all CMDB tables; unlimited levels",
+      "A list of all the CIs that belong to the same class; five levels",
+      "A graphical map of the relationships between CIs; three levels",
+      "A report with the health scores of each CI in the CMDB; one level",
+      "A schema of all the CMDB tables and their fields; unlimited levels",
+    ],
+    options_pt: [
+      "Uma lista de todos os CIs que pertencem à mesma classe; cinco níveis",
+      "Um mapa gráfico dos relacionamentos entre CIs; três níveis",
+      "Um relatório com as pontuações de saúde de cada CI do CMDB; um nível",
+      "Um schema de todas as tabelas do CMDB e seus campos; níveis ilimitados",
     ],
     correct: 1,
     explanation:
@@ -682,11 +893,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "What are 'suggested relationships' used for in the CI Class Manager?",
+    question_pt: "Para que servem os 'suggested relationships' no CI Class Manager?",
     options: [
-      "They automatically create relationships during Discovery",
-      "They determine which types of relationships are allowed for a specific CI class — mainly relevant when building custom classes",
-      "They suggest which CIs to retire",
-      "They recommend which users should own each CI",
+      "They create the relationships automatically during Discovery",
+      "They define which relationship types a CI class allows",
+      "They suggest which CIs should be retired from the CMDB",
+      "They recommend which users should be the owners of each CI",
+    ],
+    options_pt: [
+      "Criam os relacionamentos automaticamente durante o Discovery",
+      "Definem quais tipos de relacionamento uma classe de CI permite",
+      "Sugerem quais CIs devem ser retirados do CMDB",
+      "Recomendam quais usuários devem ser donos de cada CI",
     ],
     correct: 1,
     explanation:
@@ -701,11 +919,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "What is the Common Service Data Model (CSDM)?",
+    question_pt: "O que é o Common Service Data Model (CSDM)?",
     options: [
-      "A plugin that automatically populates the CMDB",
-      "A CMDB-based framework of common terms and definitions that identifies WHERE to place data for the products you are using, providing prescriptive guidelines for service modeling",
-      "A reporting dashboard for CMDB health",
+      "A plugin that automatically populates the CMDB with discovered devices",
+      "A CMDB framework that defines where service data should be placed",
+      "A reporting dashboard that shows the completeness and health of the CMDB",
       "A replacement for the cmdb_ci table introduced in the latest release",
+    ],
+    options_pt: [
+      "Um plugin que preenche automaticamente o CMDB com dispositivos descobertos",
+      "Um framework do CMDB que define onde os dados de serviço devem ficar",
+      "Um dashboard que mostra a completude e a saúde do CMDB",
+      "Um substituto da tabela cmdb_ci introduzido na versão mais recente",
     ],
     correct: 1,
     explanation:
@@ -720,6 +945,7 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "Which CSDM domain contains the base data referenced by all other domains and must be populated BEFORE using any ServiceNow products?",
+    question_pt: "Qual domínio do CSDM contém os dados base referenciados por todos os outros domínios e deve ser preenchido ANTES de usar qualquer produto do ServiceNow?",
     options: [
       "Ideation & Strategy",
       "Foundation",
@@ -739,6 +965,7 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "Which CSDM domain represents internal/external consumers requesting business services via catalogs, managed by BRMs and CSMs?",
+    question_pt: "Qual domínio do CSDM representa consumidores internos/externos que solicitam serviços de negócio por catálogos, gerenciado por BRMs e CSMs?",
     options: [
       "Service Consumption",
       "Build & Integration",
@@ -760,11 +987,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "Under the Shared Responsibility Model, who is responsible for determining how data is collected, stored, used, shared, archived and destroyed?",
+    question_pt: "No Shared Responsibility Model, quem é responsável por determinar como os dados são coletados, armazenados, usados, compartilhados, arquivados e destruídos?",
     options: [
       "ServiceNow, as the data processor",
-      "The customer, who is also responsible for maintaining the accuracy and confidentiality of that data",
+      "The customer, as the owner of that data",
       "The hyperscaler hosting the instance",
       "The ServiceNow Security Office (SSO)",
+    ],
+    options_pt: [
+      "O ServiceNow, como processador dos dados",
+      "O cliente, como dono desses dados",
+      "O hyperscaler que hospeda a instância",
+      "O ServiceNow Security Office (SSO)",
     ],
     correct: 1,
     explanation:
@@ -779,11 +1013,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "Why is it critical to keep the Security Contact updated in ServiceNow Support, and what is the best practice?",
+    question_pt: "Por que é fundamental manter o Security Contact atualizado no Suporte do ServiceNow e qual é a boa prática?",
     options: [
-      "It is only needed for licence renewals; one contact is enough",
-      "It enables the ServiceNow Security Office to communicate directly about security issues; best practice is to keep at least TWO appropriate information security personnel (including a distribution list) and review the details at least quarterly",
-      "It determines who receives the hardening compliance score by email each month",
-      "It is used to authorize plugin activation requests",
+      "It is used for license renewals; keep one contact and review it once a year",
+      "It receives security communications; keep two contacts and review quarterly",
+      "It receives the monthly hardening score; keep one contact in each department",
+      "It authorizes plugin activation requests; keep all of the admins as contacts",
+    ],
+    options_pt: [
+      "É usado para renovação de licenças; mantenha um contato e revise uma vez por ano",
+      "Recebe comunicações de segurança; mantenha dois contatos e revise trimestralmente",
+      "Recebe a pontuação mensal de hardening; mantenha um contato em cada departamento",
+      "Autoriza pedidos de ativação de plugins; mantenha todos os admins como contatos",
     ],
     correct: 1,
     explanation:
@@ -798,11 +1039,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "Regarding AUTHENTICATION under the Shared Responsibility Model, which statement is correct?",
+    question_pt: "Sobre AUTENTICAÇÃO no Shared Responsibility Model, qual afirmação está correta?",
     options: [
-      "ServiceNow configures SSO and MFA for the customer",
-      "Customers are responsible for configuring supported authentication methods (SSO with SAML or OIDC, smartcard PIV/CAC, OAuth, MFA) and for managing exceptions; MFA is enabled by default for all local logins",
-      "MFA is optional and disabled by default for local logins",
-      "Local logins cannot be disabled in ServiceNow",
+      "ServiceNow configures SSO and MFA on behalf of each customer",
+      "Customers configure authentication; MFA is on by default for local logins",
+      "Customers configure SSO only; MFA is off by default for local logins",
+      "ServiceNow manages local logins, and customers are not able to disable them",
+    ],
+    options_pt: [
+      "O ServiceNow configura SSO e MFA em nome de cada cliente",
+      "Os clientes configuram a autenticação; MFA vem ativado por padrão para logins locais",
+      "Os clientes configuram apenas SSO; MFA vem desativado por padrão para logins locais",
+      "O ServiceNow gerencia os logins locais, e os clientes não conseguem desativá-los",
     ],
     correct: 1,
     explanation:
@@ -817,11 +1065,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "What distinguishes an INTERACTIVE from a NON-INTERACTIVE user account, and how should each authenticate?",
+    question_pt: "O que diferencia uma conta de usuário INTERATIVA de uma NÃO INTERATIVA e como cada uma deve se autenticar?",
     options: [
-      "Interactive accounts are for integrations and use API keys; non-interactive accounts are for people and use MFA",
-      "Interactive accounts are for people who log in and use the platform — they should use MFA and role-based access control; non-interactive accounts are for integrations/automation and should authenticate via API keys or OAuth tokens with roles restricted to their purpose",
-      "There is no functional difference; the labels are for reporting only",
-      "Non-interactive accounts must always be members of the admin group",
+      "Interactive accounts are for integrations and use API keys; non-interactive ones are for people and use MFA",
+      "Interactive accounts are for people and use MFA; non-interactive ones are for integrations and use API keys or OAuth",
+      "Both kinds are for people, but non-interactive accounts are limited to read-only access and need no MFA at all",
+      "Both kinds are for integrations, but non-interactive accounts must always be members of the admin group to work",
+    ],
+    options_pt: [
+      "Contas interativas são para integrações e usam API keys; as não interativas são para pessoas e usam MFA",
+      "Contas interativas são para pessoas e usam MFA; as não interativas são para integrações e usam API keys ou OAuth",
+      "Ambas são para pessoas, mas as não interativas são limitadas a somente leitura e não precisam de MFA",
+      "Ambas são para integrações, mas as não interativas devem sempre ser membros do grupo admin para funcionar",
     ],
     correct: 1,
     explanation:
@@ -836,11 +1091,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "During a suspected security INCIDENT, who leads the investigation and what is ServiceNow's role?",
+    question_pt: "Durante a suspeita de um INCIDENTE de segurança, quem lidera a investigação e qual é o papel do ServiceNow?",
     options: [
-      "ServiceNow leads the investigation and classifies the behavior",
-      "The customer must lead investigations based on their internal processes, security needs and regulatory obligations; ServiceNow, as data processor, supports by querying backend logs on request and can help interpret log samples",
-      "The hyperscaler leads the investigation as infrastructure owner",
-      "The investigation is automated by Security Center with no human involvement",
+      "ServiceNow leads the investigation; the customer only classifies the behavior",
+      "The customer leads the investigation; ServiceNow supports it with backend logs",
+      "The hyperscaler leads the investigation; ServiceNow relays it to the customer",
+      "Security Center investigates automatically; no human involvement is needed",
+    ],
+    options_pt: [
+      "O ServiceNow lidera a investigação; o cliente apenas classifica o comportamento",
+      "O cliente lidera a investigação; o ServiceNow apoia com logs de backend",
+      "O hyperscaler lidera a investigação; o ServiceNow a repassa ao cliente",
+      "O Security Center investiga automaticamente; não é necessário envolvimento humano",
     ],
     correct: 1,
     explanation:
@@ -855,11 +1117,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "What is the ServiceNow Security Center (SSC), and what does it cost?",
+    question_pt: "O que é o ServiceNow Security Center (SSC) e quanto custa?",
     options: [
-      "A paid add-on subscription for security operations teams",
-      "An application included with the ServiceNow AI Platform at no additional cost that helps admins uphold their security responsibilities and manage/monitor instance security",
-      "A ServiceNow-hosted service that manages the customer's instance security on their behalf",
+      "A paid add-on subscription aimed at security operations teams",
+      "An included application for monitoring instance security, at no extra cost",
+      "A managed service in which ServiceNow runs the customer's instance security",
       "A plugin that must be requested through Now Support and licensed per user",
+    ],
+    options_pt: [
+      "Uma assinatura adicional paga, voltada a equipes de operações de segurança",
+      "Uma aplicação incluída para monitorar a segurança da instância, sem custo extra",
+      "Um serviço gerenciado em que o ServiceNow cuida da segurança da instância do cliente",
+      "Um plugin que deve ser solicitado pelo Now Support e licenciado por usuário",
     ],
     correct: 1,
     explanation:
@@ -874,9 +1143,10 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "You want to identify which security settings do NOT meet ServiceNow's recommended standards. Which Security Center feature should you review first?",
+    question_pt: "Você quer identificar quais configurações de segurança NÃO atendem aos padrões recomendados pelo ServiceNow. Qual recurso do Security Center deve revisar primeiro?",
     options: [
       "Security Event Notifications",
-      "The Hardening compliance score and settings",
+      "Hardening compliance score",
       "The Metrics console",
       "Customer Actions",
     ],
@@ -893,11 +1163,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "What does the Security Center SCANNER do, and what can be done with its findings?",
+    question_pt: "O que o SCANNER do Security Center faz e o que pode ser feito com seus achados?",
     options: [
-      "It scans the network for unmanaged devices; findings become CIs",
-      "It scans the instance against security checks for misconfigurations, over-provisioned access controls and other insecure behavior; findings can be converted into security tasks that are assigned, tracked and closed",
-      "It scans attachments for viruses; findings are quarantined",
-      "It scans update sets before commit; findings block the commit",
+      "It scans the network for unmanaged devices; findings are turned into CIs",
+      "It scans the instance for misconfigurations; findings can become tasks",
+      "It scans all attachments for viruses; findings are moved to quarantine",
+      "It scans update sets before they are committed; findings block the commit",
+    ],
+    options_pt: [
+      "Varre a rede em busca de dispositivos não gerenciados; os achados viram CIs",
+      "Varre a instância em busca de configurações incorretas; os achados podem virar tarefas",
+      "Varre todos os anexos em busca de vírus; os achados vão para quarentena",
+      "Varre os update sets antes do commit; os achados bloqueiam o commit",
     ],
     correct: 1,
     explanation:
@@ -912,6 +1189,7 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "Which Security Center console tool monitors over fifty security metrics (implemented as Analytics Hub visualizations) to identify threats or insecure behaviors?",
+    question_pt: "Qual ferramenta do console do Security Center monitora mais de cinquenta métricas de segurança (implementadas como visualizações do Analytics Hub) para identificar ameaças ou comportamentos inseguros?",
     options: ["Hardening", "Metrics", "Best Practices", "Customer Actions"],
     correct: 1,
     explanation:
@@ -926,11 +1204,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "What is the recommended CADENCE for reviewing Security Center with your security team?",
+    question_pt: "Qual é a CADÊNCIA recomendada para revisar o Security Center com sua equipe de segurança?",
     options: [
-      "Once a year during the audit",
-      "At a minimum once per quarter, with customers encouraged to meet and evaluate SSC items monthly",
-      "Only when a security incident occurs",
-      "Weekly, mandated by ServiceNow",
+      "Once a year, during the annual audit of the instance",
+      "At least quarterly, and ideally every month",
+      "Only when a security incident has been confirmed",
+      "Every week, because ServiceNow makes it mandatory",
+    ],
+    options_pt: [
+      "Uma vez por ano, durante a auditoria anual da instância",
+      "No mínimo trimestralmente e, de preferência, todo mês",
+      "Somente quando um incidente de segurança for confirmado",
+      "Toda semana, porque o ServiceNow torna isso obrigatório",
     ],
     correct: 1,
     explanation:
@@ -945,11 +1230,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "How is the Security Center application itself kept up to date?",
+    question_pt: "Como a própria aplicação Security Center é mantida atualizada?",
     options: [
-      "It upgrades automatically with each family release only",
-      "It is a store app: updates are released twice a year in addition to family releases and are installed through the Application Manager after testing in a sub-production instance",
-      "Updates are applied by ServiceNow Support on request",
-      "It cannot be updated between family releases",
+      "It is upgraded automatically, but only with each family release",
+      "It is a store app, updated through the Application Manager",
+      "It is updated by ServiceNow Support when the customer requests it",
+      "It cannot be updated at all between two family releases",
+    ],
+    options_pt: [
+      "É atualizada automaticamente, mas somente a cada family release",
+      "É uma store app, atualizada pelo Application Manager",
+      "É atualizada pelo Suporte do ServiceNow quando o cliente solicita",
+      "Não pode ser atualizada de forma alguma entre duas family releases",
     ],
     correct: 1,
     explanation:
@@ -964,11 +1256,18 @@ export const databaseSecurityQuestions: Question[] = [
     type: "single",
     question:
       "Under the Shared Responsibility Model, who is responsible for reviewing AI/ML use cases against regulatory, ethical and business requirements?",
+    question_pt: "No Shared Responsibility Model, quem é responsável por avaliar os casos de uso de IA/ML em relação a requisitos regulatórios, éticos e de negócio?",
     options: [
-      "ServiceNow, which maintains AI governance policies",
-      "The customer, who is responsible for the use and oversight of AI/ML within their instance and determines how and when to deploy AI/ML features",
-      "The third-party OEM providing the model",
-      "The instance's security contact only",
+      "ServiceNow, which defines the AI governance policies",
+      "The customer, who controls AI/ML use in the instance",
+      "The third-party vendor that provides the AI/ML model",
+      "The security contact registered for the instance",
+    ],
+    options_pt: [
+      "O ServiceNow, que define as políticas de governança de IA",
+      "O cliente, que controla o uso de IA/ML na instância",
+      "O fornecedor terceiro que oferece o modelo de IA/ML",
+      "O contato de segurança registrado para a instância",
     ],
     correct: 1,
     explanation:

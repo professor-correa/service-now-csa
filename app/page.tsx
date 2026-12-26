@@ -106,7 +106,7 @@ export default function Home() {
               {[
                 "Questions served in random order",
                 "Immediate answer feedback",
-                "Full explanation for every question",
+                "Question and explanation in Portuguese after you answer",
                 "Running score tracker",
               ].map((f) => (
                 <li key={f} className="flex items-center gap-2">

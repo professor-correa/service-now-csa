@@ -131,7 +131,7 @@ export default function Results({ answers, timeTaken, totalTime, onRetry, onHome
             ) : (
               answers.filter((a) => !a.isCorrect).map((a, i) => {
                 const correctArr = Array.isArray(a.question.correct) ? a.question.correct : [a.question.correct];
-                const labels = correctArr.map((c) => ["A","B","C","D","E"][c]).join(", ");
+                const labels = correctArr.map((c) => ["A","B","C","D","E","F","G"][c]).join(", ");
                 return (
                   <div
                     key={i}

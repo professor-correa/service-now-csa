@@ -13,6 +13,7 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "multiple",
     question:
       "Which of the following are baseline Self-Service portals in the platform? (Choose 4)",
+    question_pt: "Quais dos seguintes são portais de Self-Service baseline da plataforma? (Escolha 4)",
     options: [
       "Employee Center (/esc)",
       "Service Portal (/sp)",
@@ -33,6 +34,7 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "Which tool is used to CUSTOMIZE baseline portals such as Employee Center and Service Portal?",
+    question_pt: "Qual ferramenta é usada para CUSTOMIZAR portais baseline, como Employee Center e Service Portal?",
     options: [
       "UI Builder",
       "Service Portal Designer",
@@ -54,11 +56,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "How many knowledge bases can a single knowledge article be associated with?",
+    question_pt: "A quantas bases de conhecimento um único artigo pode estar associado?",
     options: [
       "Only one",
       "Up to three",
       "Unlimited, as long as the categories match",
       "One per language",
+    ],
+    options_pt: [
+      "Apenas uma",
+      "Até três",
+      "Ilimitadas, desde que as categorias coincidam",
+      "Uma por idioma",
     ],
     correct: 0,
     explanation:
@@ -73,11 +82,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "At which level is User Criteria applied for Knowledge Management, and what happens if a knowledge base has NO user criteria on Can Read?",
+    question_pt: "Em que nível o User Criteria é aplicado no Knowledge Management e o que acontece se uma base de conhecimento NÃO tiver user criteria em Can Read?",
     options: [
-      "At the article level; the article is hidden from everyone",
-      "At the Knowledge Base level; without user criteria on Can Read the knowledge base becomes open to the public",
+      "At the article level; the articles are hidden from everyone except admins",
+      "At the knowledge base level; it becomes open to the public",
       "At the category level; access falls back to the itil role",
       "At the portal level; only admins can read",
+    ],
+    options_pt: [
+      "No nível do artigo; os artigos ficam ocultos para todos, exceto admins",
+      "No nível da base de conhecimento; ela fica aberta ao público",
+      "No nível da categoria; o acesso recai sobre a role itil",
+      "No nível do portal; somente admins podem ler",
     ],
     correct: 1,
     explanation:
@@ -92,6 +108,7 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "multiple",
     question:
       "Which User Criteria outcomes are available for a knowledge base? (Choose 4)",
+    question_pt: "Quais resultados de User Criteria estão disponíveis para uma base de conhecimento? (Escolha 4)",
     options: ["canRead", "cantRead", "canContribute", "cantContribute", "canApprove"],
     correct: [0, 1, 2, 3],
     explanation:
@@ -106,11 +123,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "When creating a User Criteria record, what is the effect of the 'Match All' check box?",
+    question_pt: "Ao criar um registro de User Criteria, qual é o efeito da caixa de seleção 'Match All'?",
     options: [
-      "Selected: the user must match ALL populated criteria fields; cleared (default): meeting one or more criteria is enough",
-      "Selected: the criteria applies to all knowledge bases",
-      "Selected: the record matches all users in the instance",
-      "It has no effect on knowledge bases, only on catalog items",
+      "The user must match all of the populated criteria, not just one",
+      "The criteria record is applied to all knowledge bases in the instance",
+      "The criteria record matches all active users in the instance",
+      "It has no effect on knowledge bases, only on Service Catalog items",
+    ],
+    options_pt: [
+      "O usuário precisa atender a todos os critérios preenchidos, não apenas a um",
+      "O registro de critérios é aplicado a todas as bases de conhecimento da instância",
+      "O registro de critérios corresponde a todos os usuários ativos da instância",
+      "Não afeta bases de conhecimento, apenas itens do Service Catalog",
     ],
     correct: 0,
     explanation:
@@ -125,11 +149,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "What controls the publishing and retirement processes of a knowledge article?",
+    question_pt: "O que controla os processos de publicação e retirada de um artigo de conhecimento?",
     options: [
-      "The article's category",
-      "Flows defined for the Knowledge Base that the article belongs to",
-      "The knowledge_admin role of the author",
+      "The category and subcategory of the article",
+      "Flows defined for the article's Knowledge Base",
+      "The knowledge_admin role held by the article's author",
       "A UI Policy on the kb_knowledge table",
+    ],
+    options_pt: [
+      "A categoria e a subcategoria do artigo",
+      "Flows definidos para a Knowledge Base do artigo",
+      "A role knowledge_admin do autor do artigo",
+      "Uma UI Policy na tabela kb_knowledge",
     ],
     correct: 1,
     explanation:
@@ -144,6 +175,7 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "Which baseline knowledge flow requests approval from a manager of the Knowledge Base before moving an article to the PUBLISHED state, leaving the article in draft if rejected?",
+    question_pt: "Qual flow baseline de conhecimento solicita a aprovação de um gerente da Knowledge Base antes de mover o artigo para o estado PUBLISHED, mantendo-o em rascunho se for rejeitado?",
     options: [
       "Knowledge – Instant Publish",
       "Knowledge – Approval Publish",
@@ -163,11 +195,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "How do you create knowledge articles from existing Word documents, and what happens when several documents are uploaded at once?",
+    question_pt: "Como criar artigos de conhecimento a partir de documentos Word existentes e o que acontece quando vários documentos são enviados de uma vez?",
     options: [
-      "All > Knowledge > Articles > Import Articles; one article is created for each uploaded document",
+      "Knowledge > Articles > Import Articles; one article is created per document",
       "System Import Sets > Load Data; all documents are merged into one article",
       "Knowledge Center > Merge Duplicates; the documents become knowledge blocks",
       "Attach the documents to an existing article; they become sections",
+    ],
+    options_pt: [
+      "Knowledge > Articles > Import Articles; um artigo é criado por documento",
+      "System Import Sets > Load Data; todos os documentos são reunidos em um artigo",
+      "Knowledge Center > Merge Duplicates; os documentos viram knowledge blocks",
+      "Anexar os documentos a um artigo existente; eles viram seções",
     ],
     correct: 0,
     explanation:
@@ -182,11 +221,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "What are Knowledge Blocks?",
+    question_pt: "O que são Knowledge Blocks?",
     options: [
-      "Categories used to group articles inside a knowledge base",
-      "Reusable content components secured by user criteria, so different users see different content in the same article",
-      "Templates that define the article approval flow",
+      "Categories and subcategories used to group articles inside a knowledge base",
+      "Reusable content components that are secured by user criteria",
+      "Templates that define the approval flow used to publish an article",
       "Blocked articles awaiting manager approval",
+    ],
+    options_pt: [
+      "Categorias e subcategorias usadas para agrupar artigos em uma base de conhecimento",
+      "Componentes de conteúdo reutilizáveis protegidos por user criteria",
+      "Templates que definem o flow de aprovação usado para publicar um artigo",
+      "Artigos bloqueados aguardando aprovação do gerente",
     ],
     correct: 1,
     explanation:
@@ -201,11 +247,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "In Knowledge Center, why does the article length scan flag articles with fewer than 300 words or more than 10,000 words?",
+    question_pt: "No Knowledge Center, por que a verificação de tamanho sinaliza artigos com menos de 300 palavras ou mais de 10.000 palavras?",
     options: [
-      "Short articles cannot be translated; long articles cannot be printed",
-      "Articles under 300 words may not rank well in search; articles over 10,000 words will not appear in AI-powered search",
-      "The platform rejects articles outside those limits",
-      "It is a licensing restriction of Knowledge Management",
+      "Short articles cannot be translated and long articles cannot be printed",
+      "They may rank poorly or not appear at all in search results",
+      "The platform rejects articles outside those limits when they are published",
+      "The Knowledge Management license only covers articles within those limits",
+    ],
+    options_pt: [
+      "Artigos curtos não podem ser traduzidos e artigos longos não podem ser impressos",
+      "Eles podem ficar mal posicionados ou nem aparecer nos resultados de busca",
+      "A plataforma rejeita artigos fora desses limites na publicação",
+      "A licença do Knowledge Management só cobre artigos dentro desses limites",
     ],
     correct: 1,
     explanation:
@@ -222,11 +275,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "Which roles can manage MULTIPLE service catalogs and provide services to different teams in the organization?",
+    question_pt: "Quais roles podem gerenciar VÁRIOS service catalogs e oferecer serviços a diferentes equipes da organização?",
     options: [
       "itil or itil_admin",
       "admin or catalog_admin",
       "knowledge_admin or catalog_editor",
       "user_criteria_admin only",
+    ],
+    options_pt: [
+      "itil ou itil_admin",
+      "admin ou catalog_admin",
+      "knowledge_admin ou catalog_editor",
+      "somente user_criteria_admin",
     ],
     correct: 1,
     explanation:
@@ -241,11 +301,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "An employee orders a laptop and a desktop in a single Service Catalog order. Which records are created?",
+    question_pt: "Um funcionário pede um laptop e um desktop em um único pedido do Service Catalog. Quais registros são criados?",
     options: [
-      "Two Requests (REQ), each with its own Catalog Tasks",
-      "One Request (REQ) containing two Requested Items (RITM), each of which can have one or more Catalog Tasks (SCTASK)",
+      "Two Requests (REQ), each one with its own Catalog Tasks (SCTASK)",
+      "One Request (REQ) containing two Requested Items (RITM)",
       "One Requested Item (RITM) containing two Requests (REQ)",
-      "One Incident (INC) with two Catalog Tasks",
+      "One Incident (INC) containing two Catalog Tasks (SCTASK)",
+    ],
+    options_pt: [
+      "Dois Requests (REQ), cada um com suas próprias Catalog Tasks (SCTASK)",
+      "Um Request (REQ) contendo dois Requested Items (RITM)",
+      "Um Requested Item (RITM) contendo dois Requests (REQ)",
+      "Um Incident (INC) contendo duas Catalog Tasks (SCTASK)",
     ],
     correct: 1,
     explanation:
@@ -260,11 +327,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "multiple",
     question:
       "Match the Service Catalog output tables. Which statements are correct? (Choose 3)",
+    question_pt: "Sobre as tabelas geradas pelo Service Catalog, quais afirmações estão corretas? (Escolha 3)",
     options: [
       "REQ records are stored on the Request [sc_request] table",
       "RITM records are stored on the Requested Item [sc_req_item] table",
       "SCTASK records are stored on the Catalog Task [sc_task] table",
       "REQ records are stored on the Task [task] table only",
+    ],
+    options_pt: [
+      "Registros REQ são armazenados na tabela Request [sc_request]",
+      "Registros RITM são armazenados na tabela Requested Item [sc_req_item]",
+      "Registros SCTASK são armazenados na tabela Catalog Task [sc_task]",
+      "Registros REQ são armazenados apenas na tabela Task [task]",
     ],
     correct: [0, 1, 2],
     explanation:
@@ -279,11 +353,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "You need users to open an INCIDENT from the Service Catalog rather than generate a Requested Item. What should you build?",
+    question_pt: "Você precisa que os usuários abram um INCIDENT pelo Service Catalog, em vez de gerar um Requested Item. O que você deve criar?",
     options: [
       "A catalog item with a variable set",
       "A record producer",
       "An order guide",
       "A catalog UI policy",
+    ],
+    options_pt: [
+      "Um catalog item com um variable set",
+      "Um record producer",
+      "Um order guide",
+      "Uma catalog UI policy",
     ],
     correct: 1,
     explanation:
@@ -298,11 +379,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "What is a Variable Set, and what is the benefit of using one?",
+    question_pt: "O que é um Variable Set e qual é a vantagem de usá-lo?",
     options: [
       "A group of catalog items sold together; it reduces the number of REQs",
-      "A collection of variables that can be shared between catalog items; updating the set updates every associated catalog item",
-      "A set of choices for a single variable; it prevents typing errors",
-      "A container for catalog client scripts only",
+      "A set of variables shared by catalog items; you update it in one place",
+      "A set of choices for a single variable; it prevents typing errors in the form",
+      "A container for catalog client scripts; it makes the item load faster",
+    ],
+    options_pt: [
+      "Um grupo de catalog items vendidos juntos; reduz o número de REQs",
+      "Um conjunto de variables compartilhado por catalog items; você o atualiza em um só lugar",
+      "Um conjunto de opções para uma única variable; evita erros de digitação no formulário",
+      "Um contêiner para catalog client scripts; faz o item carregar mais rápido",
     ],
     correct: 1,
     explanation:
@@ -317,6 +405,7 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "multiple",
     question:
       "Which of the following are common Service Catalog VARIABLE types? (Choose 4)",
+    question_pt: "Quais dos seguintes são tipos comuns de VARIABLE do Service Catalog? (Escolha 4)",
     options: [
       "Multiple Choice",
       "Select Box",
@@ -337,11 +426,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "What is the default scope flag of Service Catalog variables, and what does it mean?",
+    question_pt: "Qual é o escopo padrão das variables do Service Catalog e o que isso significa?",
     options: [
       "Local by default — the variable is visible only on the catalog item form",
-      "Global by default — the variable displays in all execution tasks of a requested item",
+      "Global by default — the variable displays in all execution tasks",
       "Private by default — only the requester can view the value",
       "Read-only by default — fulfillers cannot change the value",
+    ],
+    options_pt: [
+      "Local por padrão — a variable só é visível no formulário do catalog item",
+      "Global por padrão — a variable é exibida em todas as tarefas de execução",
+      "Privada por padrão — somente o solicitante pode ver o valor",
+      "Somente leitura por padrão — os fulfillers não podem alterar o valor",
     ],
     correct: 1,
     explanation:
@@ -356,6 +452,7 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "Which field establishes the sequence in which variables and items are displayed?",
+    question_pt: "Qual campo estabelece a sequência em que variables e itens são exibidos?",
     options: ["The Sequence field", "The Order field", "The Weight field", "The Priority field"],
     correct: 1,
     explanation:
@@ -370,11 +467,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "An Order Guide is best described as which of the following?",
+    question_pt: "Um Order Guide é melhor descrito como qual das opções a seguir?",
     options: [
-      "A knowledge article that documents how to order items",
-      "A type of catalog item with its own variables and a Rule Base that determines which items to present based on the answers given, allowing multiple related items to be ordered as one request",
-      "A flow that approves multiple requests at once",
-      "A dashboard showing all open requests",
+      "A knowledge article that explains to users how to order catalog items",
+      "A catalog item that groups related items into one request",
+      "A flow that approves multiple requests from the same user at once",
+      "A dashboard that shows all of the open requests in the catalog",
+    ],
+    options_pt: [
+      "Um artigo de conhecimento que explica aos usuários como pedir itens do catálogo",
+      "Um catalog item que agrupa itens relacionados em uma só solicitação",
+      "Um flow que aprova de uma vez várias solicitações do mesmo usuário",
+      "Um dashboard que mostra todas as solicitações abertas no catálogo",
     ],
     correct: 1,
     explanation:
@@ -389,11 +493,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "Where do the progress STAGES shown for a requested item come from?",
+    question_pt: "De onde vêm os STAGES de progresso exibidos para um requested item?",
     options: [
       "From the State field of the RITM record",
       "From the flow attached to the catalog item",
       "From the approval record only",
       "From the SLA definition applied to the request",
+    ],
+    options_pt: [
+      "Do campo State do registro RITM",
+      "Do flow associado ao catalog item",
+      "Somente do registro de aprovação",
+      "Da definição de SLA aplicada à solicitação",
     ],
     correct: 1,
     explanation:
@@ -408,8 +519,9 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "Which related lists on a catalog item or category are used to apply User Criteria?",
+    question_pt: "Quais related lists de um catalog item ou categoria são usadas para aplicar User Criteria?",
     options: [
-      "Can Read and Can Contribute",
+      "Can Read for and Cannot Read for",
       "Available for and Not available for",
       "Roles and Groups",
       "Allow If and Deny Unless",
@@ -427,11 +539,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "A business owner cannot edit a catalog item in the classic view (Maintain Items). What is the most likely cause?",
+    question_pt: "Um responsável de negócio não consegue editar um catalog item na visão clássica (Maintain Items). Qual é a causa mais provável?",
     options: [
-      "The item is inactive",
-      "The item is still open/checked out in Catalog Builder — the 'Checked out' field is true",
+      "The item is inactive and has to be republished first",
+      "The item is still checked out in Catalog Builder",
       "The user is missing the itil role",
       "The item belongs to a different update set",
+    ],
+    options_pt: [
+      "O item está inativo e precisa ser republicado primeiro",
+      "O item ainda está em checkout no Catalog Builder",
+      "O usuário não tem a role itil",
+      "O item pertence a outro update set",
     ],
     correct: 1,
     explanation:
@@ -446,11 +565,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "What is the purpose of Catalog Builder?",
+    question_pt: "Qual é a finalidade do Catalog Builder?",
     options: [
-      "To create catalog items with a visual, guided experience and templates that provide prefilled values and restrictions, so catalog creation can be delegated to business users",
-      "To build the underlying flows that fulfil catalog items",
-      "To design the portal pages where catalog items appear",
-      "To import catalog items from a spreadsheet",
+      "To create catalog items through a guided, visual experience",
+      "To build the underlying flows that approve and fulfil catalog items",
+      "To design the portal pages where the catalog items are displayed",
+      "To import catalog items in bulk from a spreadsheet or CSV file",
+    ],
+    options_pt: [
+      "Criar catalog items por meio de uma experiência visual e guiada",
+      "Construir os flows que aprovam e atendem os catalog items",
+      "Projetar as páginas do portal em que os catalog items são exibidos",
+      "Importar catalog items em massa de uma planilha ou arquivo CSV",
     ],
     correct: 0,
     explanation:
@@ -465,11 +591,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "Which statement about Virtual Agent is correct?",
+    question_pt: "Qual afirmação sobre o Virtual Agent está correta?",
     options: [
-      "It only answers questions from the Knowledge Base",
-      "It is a conversational platform that helps users obtain information, make decisions and perform common work tasks, including content from Knowledge Base and Service Catalog, with the option to switch to a live human agent",
-      "It replaces the Service Catalog for ordering items",
-      "It requires the user to have the itil role",
+      "It can only answer questions using articles from the Knowledge Base",
+      "It is a conversational platform that can hand over to a live agent",
+      "It replaces the Service Catalog as the way for users to order items",
+      "It can only be used by people who have the itil role assigned to them",
+    ],
+    options_pt: [
+      "Só consegue responder perguntas usando artigos da Knowledge Base",
+      "É uma plataforma conversacional que pode transferir para um agente humano",
+      "Substitui o Service Catalog como forma de os usuários pedirem itens",
+      "Só pode ser usado por pessoas com a role itil",
     ],
     correct: 1,
     explanation:
@@ -485,11 +618,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     domain: "Self Service & Automation",
     type: "single",
     question: "What is a Flow in ServiceNow?",
+    question_pt: "O que é um Flow no ServiceNow?",
     options: [
-      "A scheduled job that runs a script every night",
-      "Automated business logic for a particular application or process — such as approvals, tasks, notifications and record operations — built from a trigger, actions and data",
-      "A visual report showing the stages of a request",
-      "A container that groups update sets for migration",
+      "A scheduled job that runs a server-side script every night on the instance",
+      "Automated business logic built from a trigger, actions and data",
+      "A visual report that shows the stages of each request in the catalog",
+      "A container that groups several update sets together for migration",
+    ],
+    options_pt: [
+      "Um scheduled job que executa um script no servidor da instância toda noite",
+      "Lógica de negócio automatizada, criada a partir de um trigger, ações e dados",
+      "Um relatório visual que mostra os estágios de cada solicitação do catálogo",
+      "Um contêiner que agrupa vários update sets para migração",
     ],
     correct: 1,
     explanation:
@@ -504,11 +644,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "multiple",
     question:
       "Triggers instantiate a flow. Which three trigger categories exist? (Choose 3)",
+    question_pt: "Triggers iniciam um flow. Quais três categorias de trigger existem? (Escolha 3)",
     options: [
       "Record-based",
       "Date-based",
       "Application-based",
       "Field-based",
+    ],
+    options_pt: [
+      "Baseado em registro (Record-based)",
+      "Baseado em data (Date-based)",
+      "Baseado em aplicação (Application-based)",
+      "Baseado em campo (Field-based)",
     ],
     correct: [0, 1, 2],
     explanation:
@@ -523,11 +670,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "What is the benefit of creating a trigger INDEPENDENT of a flow (New > Trigger on the Workflow Studio homepage)?",
+    question_pt: "Qual é a vantagem de criar um trigger INDEPENDENTE de um flow (New > Trigger na homepage do Workflow Studio)?",
     options: [
-      "It makes the flow run faster",
-      "The trigger can be published and reused in multiple flows",
+      "It makes every flow that uses the trigger run faster",
+      "The trigger can be reused in multiple flows",
       "It bypasses the need for conditions",
       "It converts the flow into a subflow automatically",
+    ],
+    options_pt: [
+      "Faz com que todo flow que usa o trigger rode mais rápido",
+      "O trigger pode ser reutilizado em vários flows",
+      "Elimina a necessidade de condições",
+      "Converte automaticamente o flow em um subflow",
     ],
     correct: 1,
     explanation:
@@ -542,11 +696,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "In Workflow Studio, what is created automatically each time you add an ACTION to a flow?",
+    question_pt: "No Workflow Studio, o que é criado automaticamente cada vez que você adiciona uma ACTION a um flow?",
     options: [
-      "A subflow",
-      "A data pill that stores the action's results",
-      "A stage record",
-      "An update set entry",
+      "A subflow that wraps the new action",
+      "A data pill with the action's results",
+      "A stage record shown to the requester",
+      "An update set entry for the new action",
+    ],
+    options_pt: [
+      "Um subflow que envolve a nova action",
+      "Um data pill com os resultados da action",
+      "Um registro de stage exibido ao solicitante",
+      "Uma entrada no update set para a nova action",
     ],
     correct: 1,
     explanation:
@@ -561,11 +722,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "When using the Data Pill Picker, how do you dot-walk to fields on other tables?",
+    question_pt: "Ao usar o Data Pill Picker, como fazer dot-walk para campos de outras tabelas?",
     options: [
-      "Type the full dot-walked path manually",
+      "Type the complete dot-walked path manually in the pill field",
       "Use the arrow keys to dot-walk to fields in other tables",
       "Dot-walking is not supported in flows",
       "Add a Look Up Record action for each level",
+    ],
+    options_pt: [
+      "Digitar manualmente o caminho completo do dot-walk",
+      "Usar as teclas de seta para fazer dot-walk até campos de outras tabelas",
+      "Dot-walking não é suportado em flows",
+      "Adicionar uma action Look Up Record para cada nível",
     ],
     correct: 1,
     explanation:
@@ -580,6 +748,7 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "multiple",
     question:
       "Which of the following are ServiceNow CORE actions available in Workflow Studio? (Choose 4)",
+    question_pt: "Quais das seguintes são CORE actions do ServiceNow disponíveis no Workflow Studio? (Escolha 4)",
     options: [
       "Ask for Approval",
       "Create Record",
@@ -599,11 +768,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     domain: "Self Service & Automation",
     type: "single",
     question: "What is a SPOKE in Workflow Studio / Integration Hub?",
+    question_pt: "O que é um SPOKE no Workflow Studio / Integration Hub?",
     options: [
-      "A scheduled job that synchronizes two instances",
-      "An application scope containing triggers and actions dedicated to a particular application (for example the ITSM Spoke), activated when its parent application is activated",
-      "A type of data pill used for third-party data",
-      "A portal widget used to display integration status",
+      "A scheduled job that synchronizes the data of two different instances",
+      "A set of triggers and actions dedicated to a particular application",
+      "A type of data pill that stores data received from third-party systems",
+      "A portal widget that displays the current status of an integration",
+    ],
+    options_pt: [
+      "Um scheduled job que sincroniza os dados de duas instâncias diferentes",
+      "Um conjunto de triggers e actions dedicado a uma aplicação específica",
+      "Um tipo de data pill que armazena dados recebidos de sistemas de terceiros",
+      "Um widget de portal que exibe o status atual de uma integração",
     ],
     correct: 1,
     explanation:
@@ -618,11 +794,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "Which statement correctly describes inbound versus outbound integrations in relation to Integration Hub?",
+    question_pt: "Qual afirmação descreve corretamente integrações inbound e outbound em relação ao Integration Hub?",
     options: [
-      "Both inbound and outbound are delivered by Integration Hub spokes",
-      "Inbound is where ServiceNow passively receives data (configured through Connections and external event sources, not Integration Hub); outbound is where Integration Hub spokes take action in a third-party system",
-      "Inbound uses spokes; outbound uses import sets",
-      "Integration Hub only supports inbound connections",
+      "Both the inbound and the outbound integrations are delivered by Integration Hub spokes",
+      "Inbound data is received passively; outbound spokes act on third-party systems",
+      "Inbound integrations use Integration Hub spokes; outbound integrations use import sets",
+      "Integration Hub only supports inbound connections; outbound ones need a MID Server",
+    ],
+    options_pt: [
+      "Tanto as integrações inbound quanto as outbound são feitas por spokes do Integration Hub",
+      "Dados inbound são recebidos passivamente; spokes outbound atuam em sistemas de terceiros",
+      "Integrações inbound usam spokes do Integration Hub; integrações outbound usam import sets",
+      "O Integration Hub só suporta conexões inbound; as outbound precisam de um MID Server",
     ],
     correct: 1,
     explanation:
@@ -637,11 +820,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "What are Playbooks in Workflow Studio used for?",
+    question_pt: "Para que servem os Playbooks no Workflow Studio?",
     options: [
-      "To document flows for auditors",
-      "To author cross-enterprise processes as a single unified process, with triggers, lanes and activities, giving end users a simplified task-oriented view",
-      "To replace Access Control rules with visual permissions",
-      "To schedule the execution of update sets",
+      "To document the existing flows of the instance for external auditors",
+      "To present a cross-enterprise process as one guided, unified process",
+      "To replace Access Control rules with a visual permission editor",
+      "To schedule the automatic retrieval and commit of update sets",
+    ],
+    options_pt: [
+      "Documentar os flows existentes da instância para auditores externos",
+      "Apresentar um processo entre áreas como um único processo guiado e unificado",
+      "Substituir regras de Access Control por um editor visual de permissões",
+      "Agendar a recuperação e o commit automáticos de update sets",
     ],
     correct: 1,
     explanation:
@@ -656,6 +846,7 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "multiple",
     question:
       "Which flow trigger types are supported by the Flow DIAGRAMMING view? (Choose 4)",
+    question_pt: "Quais tipos de trigger de flow são suportados pela visualização em DIAGRAMA (Flow diagramming)? (Escolha 4)",
     options: [
       "Record triggers",
       "Date triggers",
@@ -676,6 +867,7 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "multiple",
     question:
       "Which roles might be required to work with Workflow Studio? (Choose 3)",
+    question_pt: "Quais roles podem ser necessárias para trabalhar com o Workflow Studio? (Escolha 3)",
     options: ["flow_designer", "flow_operator", "action_designer", "catalog_admin"],
     correct: [0, 1, 2],
     explanation:
@@ -690,6 +882,7 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "Which Workflow Studio page displays execution details by flow type so you can monitor and troubleshoot processes?",
+    question_pt: "Qual página do Workflow Studio exibe detalhes de execução por tipo de flow, para monitorar e solucionar problemas dos processos?",
     options: ["Homepage", "Operations", "Integrations", "Decision Tables"],
     correct: 1,
     explanation:
@@ -704,6 +897,7 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "Which Workflow Studio component decouples decision logic from code through the creation and maintenance of decision rules?",
+    question_pt: "Qual componente do Workflow Studio separa a lógica de decisão do código, por meio da criação e manutenção de regras de decisão?",
     options: ["Subflows", "Decision Tables", "Actions", "Playbook lanes"],
     correct: 1,
     explanation:
@@ -718,6 +912,7 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "Which Workflow Studio menu option lets you set breakpoints and step through a paused flow to review configuration and runtime values?",
+    question_pt: "Qual opção de menu do Workflow Studio permite definir breakpoints e percorrer um flow pausado para revisar a configuração e os valores em tempo de execução?",
     options: ["Test", "Debug", "Deactivate", "Executions"],
     correct: 1,
     explanation:
@@ -732,6 +927,7 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "When building a flow to fulfil a Service Catalog item, which action should be used to create the fulfilment task attached to the requested item?",
+    question_pt: "Ao criar um flow para atender um item do Service Catalog, qual action deve ser usada para criar a tarefa de atendimento vinculada ao requested item?",
     options: [
       "Create Task",
       "Create Catalog Task",
@@ -751,11 +947,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "A Service Catalog order totals more than $1000 and an unexpected approval appears before the catalog task is created. What is happening?",
+    question_pt: "Um pedido do Service Catalog passa de US$ 1000 e uma aprovação inesperada aparece antes de a catalog task ser criada. O que está acontecendo?",
     options: [
-      "The flow failed and rolled back",
-      "A Request-level approval was activated by the order value, and the catalog task is only created after it is approved",
-      "The item was checked out in Catalog Builder",
-      "The requester lacks the approver_user role",
+      "The flow failed, rolled back and is waiting for an administrator to restart it",
+      "The order value triggered a Request-level approval, which must come first",
+      "The item was checked out in Catalog Builder while the order was being placed",
+      "The requester lacks the approver_user role and cannot order items at that price",
+    ],
+    options_pt: [
+      "O flow falhou, foi revertido e aguarda um administrador reiniciá-lo",
+      "O valor do pedido acionou uma aprovação em nível de Request, que deve vir primeiro",
+      "O item estava em checkout no Catalog Builder enquanto o pedido era feito",
+      "O solicitante não tem a role approver_user e não pode pedir itens desse valor",
     ],
     correct: 1,
     explanation:
@@ -770,11 +973,18 @@ export const selfServiceAutomationQuestions: Question[] = [
     type: "single",
     question:
       "Which statement about Knowledge Management roles and knowledge bases is correct?",
+    question_pt: "Qual afirmação sobre roles do Knowledge Management e bases de conhecimento está correta?",
     options: [
-      "Only the system administrator can own a knowledge base",
-      "Administrators and users with the knowledge_admin role can manage multiple knowledge bases, and each knowledge base can be assigned to individual managers with unique lifecycle flows, user criteria and category structures",
-      "All knowledge bases share the same publishing flow",
-      "Knowledge managers must also hold the security_admin role",
+      "Only a system administrator can own or manage a knowledge base",
+      "Users with knowledge_admin can manage multiple knowledge bases",
+      "All knowledge bases must share the same publishing and retirement flow",
+      "Knowledge managers must also hold the security_admin role to publish",
+    ],
+    options_pt: [
+      "Somente um administrador do sistema pode ser dono ou gerente de uma base de conhecimento",
+      "Usuários com knowledge_admin podem gerenciar várias bases de conhecimento",
+      "Todas as bases de conhecimento devem compartilhar o mesmo flow de publicação e retirada",
+      "Gerentes de conhecimento também precisam da role security_admin para publicar",
     ],
     correct: 1,
     explanation:

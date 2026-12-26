@@ -13,11 +13,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "In the List Collector used by Form Layout / List Layout, what does an available item shown in GREEN followed by a plus (+) sign represent?",
+    question_pt: "No List Collector usado em Form Layout / List Layout, o que representa um item disponível exibido em VERDE e seguido do sinal de mais (+)?",
     options: [
       "A mandatory field",
       "A related table you can dot-walk into",
       "A field that is already selected",
       "A read-only field",
+    ],
+    options_pt: [
+      "Um campo obrigatório",
+      "Uma tabela relacionada em que você pode fazer dot-walk",
+      "Um campo que já está selecionado",
+      "Um campo somente leitura",
     ],
     correct: 1,
     explanation:
@@ -32,6 +39,7 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "Dot-walking is available in Form Layout but NOT supported in which interface?",
+    question_pt: "O dot-walking está disponível no Form Layout, mas NÃO é suportado em qual interface?",
     options: ["Form Design", "Form Builder", "List Layout", "Visualization Designer"],
     correct: 0,
     explanation:
@@ -46,11 +54,12 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "You want to add a column to the Incident list for ALL users and also create a brand-new field on the table while doing it. Which path do you take?",
+    question_pt: "Você quer adicionar uma coluna à lista de Incidents para TODOS os usuários e, no processo, criar um campo totalmente novo na tabela. Qual caminho você segue?",
     options: [
-      "Personalize List (gear icon) > Add column",
-      "Column options menu > Configure > List Layout, then use the Create new field section of the List Collector",
-      "Configure > Related Lists",
-      "User menu > Preferences > Lists",
+      "Personalize List (gear icon) > Add column > Create new field",
+      "Column options menu > Configure > List Layout",
+      "Form context menu > Configure > Related Lists",
+      "User menu > Preferences > Lists > Create new field",
     ],
     correct: 1,
     explanation:
@@ -65,6 +74,7 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "Which role, in addition to admin, allows a user to customize the columns of a list FOR ALL USERS?",
+    question_pt: "Qual role, além de admin, permite que um usuário personalize as colunas de uma lista PARA TODOS OS USUÁRIOS?",
     options: ["personalize_list", "itil_admin", "list_admin", "personalize_dictionary"],
     correct: 0,
     explanation:
@@ -79,11 +89,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "Which statement about views is correct?",
+    question_pt: "Qual afirmação sobre views está correta?",
     options: [
-      "Changing a list view changes the number of records displayed",
-      "In list views the number of records stays the same, but the fields shown and their order can vary by view",
-      "Views can only be created by ServiceNow, not by administrators",
-      "A form view and a list view are always identical",
+      "Changing a list view changes the number of records that are displayed",
+      "List views change which fields are shown, not the number of records",
+      "Views can only be created by ServiceNow, not by instance administrators",
+      "A form view and a list view with the same name are always identical",
+    ],
+    options_pt: [
+      "Mudar a view de uma lista altera a quantidade de registros exibidos",
+      "Views de lista mudam quais campos são exibidos, não a quantidade de registros",
+      "Views só podem ser criadas pelo ServiceNow, não pelos administradores da instância",
+      "Uma view de formulário e uma de lista com o mesmo nome são sempre idênticas",
     ],
     correct: 1,
     explanation:
@@ -98,11 +115,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "A newly created application menu does not appear in the All menu. What is the most likely reason?",
+    question_pt: "Um application menu recém-criado não aparece no menu All. Qual é o motivo mais provável?",
     options: [
       "The menu record needs to be published",
       "The application menu contains no modules yet",
       "The menu must be added to a portal",
       "The instance cache must be flushed by ServiceNow Support",
+    ],
+    options_pt: [
+      "O registro do menu precisa ser publicado",
+      "O application menu ainda não contém módulos",
+      "O menu precisa ser adicionado a um portal",
+      "O cache da instância precisa ser limpo pelo Suporte do ServiceNow",
     ],
     correct: 1,
     explanation:
@@ -117,11 +141,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "Two modules were created without an Order value. How will they appear in the application menu?",
+    question_pt: "Dois módulos foram criados sem valor de Order. Como eles aparecerão no application menu?",
     options: [
       "In creation order",
       "Alphabetically",
       "Randomly on each page load",
       "They will not appear until an order is set",
+    ],
+    options_pt: [
+      "Na ordem de criação",
+      "Em ordem alfabética",
+      "Aleatoriamente a cada carregamento da página",
+      "Não aparecerão até que um order seja definido",
     ],
     correct: 1,
     explanation:
@@ -136,11 +167,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "In a Workspace, list categories appear in the list pane but clicking one does not retrieve records. Why?",
+    question_pt: "Em um Workspace, as categorias de lista aparecem no painel de listas, mas clicar em uma delas não traz registros. Por quê?",
     options: [
-      "The category is inactive",
-      "List categories only group records — the filtered lists (UX Lists) under each category are what actually retrieve and display records",
-      "The user lacks the workspace_admin role",
-      "Categories require a database view to return data",
+      "The category is inactive and must be enabled in the workspace settings",
+      "Categories only group lists; the filtered lists retrieve the records",
+      "The user lacks the workspace_admin role needed to run the category",
+      "Categories require a database view in order to return any records",
+    ],
+    options_pt: [
+      "A categoria está inativa e precisa ser habilitada nas configurações do workspace",
+      "Categorias apenas agrupam listas; são as listas filtradas que trazem os registros",
+      "O usuário não tem a role workspace_admin, necessária para executar a categoria",
+      "Categorias exigem uma database view para retornar registros",
     ],
     correct: 1,
     explanation:
@@ -155,11 +193,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "How do you configure the fields shown on a Service Operations Workspace list?",
+    question_pt: "Como configurar os campos exibidos em uma lista do Service Operations Workspace?",
     options: [
-      "Use Configure > List Layout directly inside the workspace",
-      "You cannot use Configure from the workspace — use the classic list view and edit the view named 'Service Operations Workspace'",
-      "Use Theme Builder to select the workspace columns",
-      "Workspace lists cannot be configured, only personalized",
+      "Open the list inside the workspace and use Configure > List Layout",
+      "In the classic list, edit the view 'Service Operations Workspace'",
+      "Open Theme Builder and select the columns for the workspace list",
+      "Workspace lists cannot be configured by admins, only personalized by users",
+    ],
+    options_pt: [
+      "Abrir a lista dentro do workspace e usar Configure > List Layout",
+      "Na lista clássica, editar a view 'Service Operations Workspace'",
+      "Abrir o Theme Builder e selecionar as colunas da lista do workspace",
+      "Listas de workspace não podem ser configuradas por admins, só personalizadas por usuários",
     ],
     correct: 1,
     explanation:
@@ -174,12 +219,20 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "multiple",
     question:
       "Besides fields, which of the following are elements that can appear on a core platform FORM? (Choose 4)",
+    question_pt: "Além dos campos, quais dos seguintes elementos podem aparecer em um FORMULÁRIO da plataforma core? (Escolha 4)",
     options: [
       "Form sections",
       "Formatters",
       "Related lists",
       "UI actions",
       "Import set tables",
+    ],
+    options_pt: [
+      "Seções de formulário",
+      "Formatters",
+      "Related lists",
+      "UI actions",
+      "Tabelas de Import Set",
     ],
     correct: [0, 1, 2, 3],
     explanation:
@@ -194,11 +247,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "When do Related Lists appear on a form?",
+    question_pt: "Quando as Related Lists aparecem em um formulário?",
     options: [
       "Immediately when the form is opened for a new record",
       "Only after the record has been saved to the database",
       "Only if the user has the admin role",
       "Only in Workspace forms",
+    ],
+    options_pt: [
+      "Imediatamente, quando o formulário é aberto para um novo registro",
+      "Somente depois que o registro foi salvo no banco de dados",
+      "Somente se o usuário tiver a role admin",
+      "Somente em formulários de Workspace",
     ],
     correct: 1,
     explanation:
@@ -213,11 +273,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "Where must related lists be configured, and what do the changes apply to?",
+    question_pt: "Onde as related lists devem ser configuradas e a que as alterações se aplicam?",
     options: [
-      "From the list; changes apply to all views",
-      "From the FORM (Configure > Related Lists); changes apply to the selected VIEW only",
-      "From the dictionary entry; changes apply to the table",
-      "From Theme Builder; changes apply per user",
+      "From the list; the changes apply to every view of the table",
+      "From the form; the changes apply to the selected view only",
+      "From the dictionary entry; the changes apply to the whole table",
+      "From Theme Builder; the changes apply to each user separately",
+    ],
+    options_pt: [
+      "Na lista; as alterações se aplicam a todas as views da tabela",
+      "No formulário; as alterações se aplicam somente à view selecionada",
+      "Na entrada do dicionário; as alterações se aplicam à tabela inteira",
+      "No Theme Builder; as alterações se aplicam a cada usuário separadamente",
     ],
     correct: 1,
     explanation:
@@ -232,6 +299,7 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "Which form element displays information that is NOT stored as a field on the record — for example the Activity Stream, Process Flow or CI Relations?",
+    question_pt: "Qual elemento de formulário exibe informações que NÃO são armazenadas como campo no registro — por exemplo, Activity Stream, Process Flow ou CI Relations?",
     options: ["Annotation", "Formatter", "Variable", "Embedded list"],
     correct: 1,
     explanation:
@@ -246,12 +314,20 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "multiple",
     question:
       "Which components — besides fields — can be added in the Form Builder? (Choose 4)",
+    question_pt: "Quais componentes, além dos campos, podem ser adicionados no Form Builder? (Escolha 4)",
     options: [
       "Sections",
       "Formatters",
       "Annotations",
       "Embedded lists",
       "Access controls",
+    ],
+    options_pt: [
+      "Seções",
+      "Formatters",
+      "Annotations",
+      "Embedded lists",
+      "Controles de acesso",
     ],
     correct: [0, 1, 2, 3],
     explanation:
@@ -266,6 +342,7 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "multiple",
     question:
       "In Form Builder, selecting 'Policies and rules' allows the administrator to review which of the following for the current form? (Choose 4)",
+    question_pt: "No Form Builder, selecionar 'Policies and rules' permite que o administrador revise quais dos itens a seguir para o formulário atual? (Escolha 4)",
     options: [
       "UI Policies",
       "Access Control rules",
@@ -286,11 +363,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "What is the caution given about adding the SAME field to multiple sections of a form?",
+    question_pt: "Qual é o cuidado recomendado ao adicionar o MESMO campo a várias seções de um formulário?",
     options: [
-      "It is fine and often recommended for usability",
-      "It is not recommended unless the field is configured to display read-only data — multiple editable instances can cause data loss and interfere with UI and data policies",
-      "It is blocked by the platform and cannot be done",
-      "It only causes problems in Workspace forms",
+      "There is no concern; repeating fields is recommended to improve usability",
+      "Avoid it unless the field is read-only, because it can cause data loss",
+      "It is blocked by the platform, which shows an error when saving the form",
+      "It is only a problem in Workspace forms, where fields load asynchronously",
+    ],
+    options_pt: [
+      "Não há problema; repetir campos é recomendado para melhorar a usabilidade",
+      "Evite, a menos que o campo seja somente leitura, pois pode causar perda de dados",
+      "É bloqueado pela plataforma, que mostra um erro ao salvar o formulário",
+      "Só é problema em formulários de Workspace, onde os campos carregam de forma assíncrona",
     ],
     correct: 1,
     explanation:
@@ -305,11 +389,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "Which two methods are described for adding a NEW field to a table?",
+    question_pt: "Quais dois métodos são descritos para adicionar um NOVO campo a uma tabela?",
     options: [
-      "Form Builder (+Add a field) and the Data Dictionary (System Definition > Tables > Columns tab > New)",
+      "Form Builder and the Data Dictionary",
       "Update Sets and Import Sets",
       "Theme Builder and Catalog Builder",
       "ACL editor and Flow Designer",
+    ],
+    options_pt: [
+      "Form Builder e Data Dictionary",
+      "Update Sets e Import Sets",
+      "Theme Builder e Catalog Builder",
+      "Editor de ACL e Flow Designer",
     ],
     correct: 0,
     explanation:
@@ -324,11 +415,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "How can you tell the difference between a choice field and a reference field on a form?",
+    question_pt: "Como diferenciar um campo choice de um campo reference em um formulário?",
     options: [
       "Choice fields show a magnifying glass; reference fields show a dropdown arrow",
-      "Choice fields show a dropdown arrow and store predefined options within the current table; reference fields show a magnifying glass and link to data stored in a separate table",
-      "Both look identical and can only be distinguished in the dictionary",
+      "Choice fields show a dropdown arrow; reference fields show a magnifying glass",
+      "Both look identical on the form and differ only in the dictionary entry",
       "Reference fields are always mandatory; choice fields are always optional",
+    ],
+    options_pt: [
+      "Campos choice mostram uma lupa; campos reference mostram uma seta de lista suspensa",
+      "Campos choice mostram uma seta de lista suspensa; campos reference mostram uma lupa",
+      "Ambos parecem idênticos no formulário e só diferem na entrada do dicionário",
+      "Campos reference são sempre obrigatórios; campos choice são sempre opcionais",
     ],
     correct: 1,
     explanation:
@@ -343,11 +441,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "You need to add a new Subcategory value that appears ONLY when Category is Software. What is the correct approach?",
+    question_pt: "Você precisa adicionar um novo valor de Subcategory que apareça SOMENTE quando Category for Software. Qual é a abordagem correta?",
     options: [
-      "Right-click the Subcategory label and select Configure Choices without setting a Category",
-      "Select Software in the Category field FIRST, then right-click Subcategory > Configure Choices and add the new item",
+      "Right-click Subcategory > Configure Choices while Category is still empty",
+      "Select Software in Category, then right-click Subcategory > Configure Choices",
       "Add the value directly to the sys_choice table with no dependent value",
-      "Create a UI Policy that hides the other subcategories",
+      "Create a UI Policy that hides the other subcategories when Software is selected",
+    ],
+    options_pt: [
+      "Clicar com o botão direito em Subcategory > Configure Choices com Category ainda vazio",
+      "Selecionar Software em Category e então clicar com o botão direito em Subcategory > Configure Choices",
+      "Adicionar o valor diretamente na tabela sys_choice, sem dependent value",
+      "Criar uma UI Policy que oculte as outras subcategorias quando Software for selecionado",
     ],
     correct: 1,
     explanation:
@@ -362,11 +467,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "What does it mean for a choice or reference field to be declared DEPENDENT on another field?",
+    question_pt: "O que significa um campo choice ou reference ser declarado DEPENDENTE de outro campo?",
     options: [
-      "The field becomes mandatory when the other field is populated",
-      "Its available values are limited based on the value selected in the field it depends on",
-      "The field is hidden until the other field is populated",
-      "Its value is copied from the other field",
+      "The field becomes mandatory as soon as the other field is populated",
+      "Its available values are limited by the value of the other field",
+      "The field stays hidden until the other field has been populated",
+      "Its value is copied from the other field whenever that field changes",
+    ],
+    options_pt: [
+      "O campo se torna obrigatório assim que o outro campo é preenchido",
+      "Os valores disponíveis são limitados pelo valor do outro campo",
+      "O campo fica oculto até que o outro campo seja preenchido",
+      "Seu valor é copiado do outro campo sempre que este muda",
     ],
     correct: 1,
     explanation:
@@ -381,11 +493,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "Which statement about templates is correct?",
+    question_pt: "Qual afirmação sobre templates está correta?",
     options: [
       "Templates permanently change the default values stored in the dictionary",
-      "Templates pre-fill form fields to simplify record creation, can be applied manually or automatically, and fields updated by a template are marked with a checkmark icon",
-      "Templates can only be applied in Workspace, not in the core platform",
-      "Templates cannot be shared with groups",
+      "Templates pre-fill form fields and can be applied manually or automatically",
+      "Templates can only be applied in Workspace forms, not in the core platform",
+      "Templates are private to their creator and cannot be shared with any group",
+    ],
+    options_pt: [
+      "Templates alteram permanentemente os valores padrão armazenados no dicionário",
+      "Templates pré-preenchem campos do formulário e podem ser aplicados manual ou automaticamente",
+      "Templates só podem ser aplicados em formulários de Workspace, não na plataforma core",
+      "Templates são privados de quem os criou e não podem ser compartilhados com grupos",
     ],
     correct: 1,
     explanation:
@@ -400,11 +519,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "Which statement about personalizing a FORM is correct?",
+    question_pt: "Qual afirmação sobre personalizar um FORMULÁRIO está correta?",
     options: [
       "You can add fields that are not currently on the form, just like in lists",
-      "You can only hide or show fields already on the form, and mandatory fields cannot be hidden",
+      "You can only hide or show optional fields that are already on the form",
       "Personalizing a form changes it for every user with the same role",
       "Form personalization requires elevating to security_admin",
+    ],
+    options_pt: [
+      "Você pode adicionar campos que não estão no formulário, assim como nas listas",
+      "Você só pode ocultar ou exibir campos opcionais que já estão no formulário",
+      "Personalizar um formulário o altera para todos os usuários com a mesma role",
+      "A personalização de formulários exige elevar para security_admin",
     ],
     correct: 1,
     explanation:
@@ -419,11 +545,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "A String field is defined with a maximum length of 400 characters. How does it appear on the form?",
+    question_pt: "Um campo String é definido com comprimento máximo de 400 caracteres. Como ele aparece no formulário?",
     options: [
       "As a single-line text field",
       "As a multi-line text box",
       "As a journal field",
       "As a choice list",
+    ],
+    options_pt: [
+      "Como um campo de texto de uma linha",
+      "Como uma caixa de texto de várias linhas",
+      "Como um campo journal",
+      "Como uma lista de escolha",
     ],
     correct: 1,
     explanation:
@@ -438,11 +571,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "Which tool should you use to make a field visible only to System Administrators on the form layout for everyone — Form Builder or Personalize Form?",
+    question_pt: "Qual ferramenta você deve usar para tornar um campo visível apenas para System Administrators no layout do formulário de todos — Form Builder ou Personalize Form?",
     options: [
-      "Personalize Form, because it is faster",
-      "Form Builder, because Personalize Form only affects the individual logged-in user",
-      "Either one; they have the same effect",
+      "Personalize Form, because its changes are applied faster than a new layout",
+      "Form Builder, because Personalize Form only affects the logged-in user",
+      "Either one, because both of them change the same underlying form layout",
       "Neither — this requires a Data Policy",
+    ],
+    options_pt: [
+      "Personalize Form, porque suas alterações são aplicadas mais rápido que um novo layout",
+      "Form Builder, porque Personalize Form só afeta o usuário logado",
+      "Qualquer uma, porque ambas alteram o mesmo layout de formulário",
+      "Nenhuma — isso exige uma Data Policy",
     ],
     correct: 1,
     explanation:
@@ -457,11 +597,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "A UI Policy is used to dynamically set fields on a form to which three states?",
+    question_pt: "Uma UI Policy é usada para definir dinamicamente os campos de um formulário em quais três estados?",
     options: [
       "Encrypted or decrypted, audited or not audited, indexed or not indexed",
       "Mandatory or optional, hidden or visible, read-only or editable",
       "Active or inactive, published or draft, locked or unlocked",
       "Create, read, update",
+    ],
+    options_pt: [
+      "Criptografado ou descriptografado, auditado ou não, indexado ou não",
+      "Obrigatório ou opcional, oculto ou visível, somente leitura ou editável",
+      "Ativo ou inativo, publicado ou rascunho, bloqueado ou desbloqueado",
+      "Criar, ler, atualizar",
     ],
     correct: 1,
     explanation:
@@ -476,6 +623,7 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "You must guarantee that the Category field is populated whether the record arrives through the form, an Import Set or a Web Service. Which tool enforces this?",
+    question_pt: "Você precisa garantir que o campo Category seja preenchido, quer o registro chegue pelo formulário, por um Import Set ou por um Web Service. Qual ferramenta garante isso?",
     options: [
       "UI Policy",
       "Data Policy",
@@ -495,11 +643,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "Which capability exists in UI Policies but NOT in Data Policies?",
+    question_pt: "Qual capacidade existe nas UI Policies, mas NÃO nas Data Policies?",
     options: [
-      "Setting a field as mandatory",
-      "Setting a field as read-only",
-      "Managing the VISIBILITY (hidden/visible) of a field",
+      "Setting a field as mandatory based on a condition",
+      "Setting a field as read-only based on a condition",
+      "Managing the visibility of a field",
       "Running conditions against field values",
+    ],
+    options_pt: [
+      "Definir um campo como obrigatório com base em uma condição",
+      "Definir um campo como somente leitura com base em uma condição",
+      "Gerenciar a visibilidade de um campo",
+      "Avaliar condições sobre valores de campos",
     ],
     correct: 2,
     explanation:
@@ -514,6 +669,7 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "multiple",
     question:
       "Which Client Script types run in the ServiceNow platform? (Choose 4)",
+    question_pt: "Quais tipos de Client Script são executados na plataforma ServiceNow? (Escolha 4)",
     options: ["onLoad()", "onChange()", "onSubmit()", "onCellEdit()", "onDelete()"],
     correct: [0, 1, 2, 3],
     explanation:
@@ -528,11 +684,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "Which Client Script type CANNOT be used for a Catalog Client Script, and why?",
+    question_pt: "Qual tipo de Client Script NÃO pode ser usado em um Catalog Client Script e por quê?",
     options: [
       "onLoad — catalog items do not load a form",
       "onCellEdit — end users do not access catalog items from a list view",
       "onSubmit — catalog items are submitted by a flow, not the user",
       "onChange — catalog items use variables, not fields",
+    ],
+    options_pt: [
+      "onLoad — catalog items não carregam um formulário",
+      "onCellEdit — usuários finais não acessam catalog items em uma lista",
+      "onSubmit — catalog items são enviados por um flow, não pelo usuário",
+      "onChange — catalog items usam variables, não fields",
     ],
     correct: 1,
     explanation:
@@ -547,6 +710,7 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "multiple",
     question:
       "A Business Rule's 'When' setting determines when it executes. Which options are available? (Choose 4)",
+    question_pt: "A configuração 'When' de uma Business Rule determina quando ela é executada. Quais opções estão disponíveis? (Escolha 4)",
     options: ["Before", "After", "Async", "Display", "OnLoad"],
     correct: [0, 1, 2, 3],
     explanation:
@@ -561,11 +725,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "What is the primary objective of a DISPLAY business rule?",
+    question_pt: "Qual é o principal objetivo de uma business rule do tipo DISPLAY?",
     options: [
-      "To hide fields on the form before the user sees them",
-      "To use the g_scratchpad object to send server data to the client as part of the form",
+      "To hide form fields from the user before the form is displayed",
+      "To send server data to the client through g_scratchpad",
       "To validate data before it is written to the database",
       "To trigger an email after the record is displayed",
+    ],
+    options_pt: [
+      "Ocultar campos do usuário antes de o formulário ser exibido",
+      "Enviar dados do servidor ao cliente por meio do g_scratchpad",
+      "Validar dados antes de serem gravados no banco de dados",
+      "Disparar um e-mail depois que o registro é exibido",
     ],
     correct: 1,
     explanation:
@@ -580,11 +751,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "Which statement correctly contrasts Business Rules with UI Policies?",
+    question_pt: "Qual afirmação compara corretamente Business Rules e UI Policies?",
     options: [
-      "Both run in real time and monitor fields on a form",
-      "Unlike UI Policies, Business Rules are not real-time: they do not monitor fields on a form, they monitor records as they are inserted or updated",
-      "Business Rules run on the client and UI Policies run on the server",
-      "UI Policies apply to web services; Business Rules do not",
+      "Both monitor the fields on a form in real time, as the user types",
+      "Business Rules monitor records; UI Policies monitor fields on a form",
+      "Business Rules run on the client side; UI Policies run on the server side",
+      "UI Policies apply to web services and imports; Business Rules do not",
+    ],
+    options_pt: [
+      "Ambas monitoram os campos do formulário em tempo real, enquanto o usuário digita",
+      "Business Rules monitoram registros; UI Policies monitoram campos em um formulário",
+      "Business Rules rodam no lado do cliente; UI Policies rodam no lado do servidor",
+      "UI Policies se aplicam a web services e importações; Business Rules não",
     ],
     correct: 1,
     explanation:
@@ -599,6 +777,7 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "Before scripting a Business Rule, which interface does ServiceNow recommend you consider first for process automation?",
+    question_pt: "Antes de escrever o script de uma Business Rule, qual interface o ServiceNow recomenda considerar primeiro para automação de processos?",
     options: ["Script Includes", "Workflow Studio", "UI Actions", "Data Policies"],
     correct: 1,
     explanation:
@@ -613,11 +792,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "A UI Action has an Order of 100. Where will a UI Action with an Order of 150 appear?",
+    question_pt: "Uma UI Action tem Order 100. Onde aparecerá uma UI Action com Order 150?",
     options: [
       "Before the Order 100 action",
       "After the Order 100 action",
       "UI Actions ignore order and appear alphabetically",
       "It will be hidden until the order is changed",
+    ],
+    options_pt: [
+      "Antes da ação de Order 100",
+      "Depois da ação de Order 100",
+      "UI Actions ignoram o order e aparecem em ordem alfabética",
+      "Ficará oculta até o order ser alterado",
     ],
     correct: 1,
     explanation:
@@ -632,12 +818,20 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "multiple",
     question:
       "Which of the following are valid placements for a UI Action? (Choose 4)",
+    question_pt: "Quais dos seguintes são posicionamentos válidos para uma UI Action? (Escolha 4)",
     options: [
       "Form button",
       "Form context menu item (right-click the header)",
       "List banner button",
       "List context menu item (right-click a record)",
       "Import set transform script",
+    ],
+    options_pt: [
+      "Botão de formulário",
+      "Item do menu de contexto do formulário (clique com o botão direito no cabeçalho)",
+      "Botão no banner da lista",
+      "Item do menu de contexto da lista (clique com o botão direito em um registro)",
+      "Script de transform de Import Set",
     ],
     correct: [0, 1, 2, 3],
     explanation:
@@ -652,11 +846,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "multiple",
     question:
       "Creating a notification requires three main decisions. Which are they? (Choose 3)",
+    question_pt: "Criar uma notificação exige três decisões principais. Quais são? (Escolha 3)",
     options: [
       "Who will receive it",
       "When to send it",
       "What it will contain",
       "Which update set will capture it",
+    ],
+    options_pt: [
+      "Quem vai recebê-la",
+      "Quando enviá-la",
+      "O que ela vai conter",
+      "Qual update set vai capturá-la",
     ],
     correct: [0, 1, 2],
     explanation:
@@ -671,11 +872,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "multiple",
     question:
       "Which values are available in the 'Send when' (When to send) dropdown of a notification? (Choose 3)",
+    question_pt: "Quais valores estão disponíveis na lista 'Send when' (When to send) de uma notificação? (Escolha 3)",
     options: [
       "Record inserted or updated",
       "Event is fired",
       "Triggered",
       "Record deleted only",
+    ],
+    options_pt: [
+      "Record inserted or updated (registro inserido ou atualizado)",
+      "Event is fired (evento disparado)",
+      "Triggered (acionada)",
+      "Record deleted only (somente registro excluído)",
     ],
     correct: [0, 1, 2],
     explanation:
@@ -690,11 +898,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "What is the difference between an email LAYOUT and an email TEMPLATE?",
+    question_pt: "Qual é a diferença entre um LAYOUT de e-mail e um TEMPLATE de e-mail?",
     options: [
-      "Layouts define reusable subject and body content; templates insert HTML branding",
-      "Layouts insert HTML elements (such as branding) into the body of email templates; templates create reusable content for the subject line and message body",
-      "They are the same object with different names",
+      "Layouts define the subject and message body; templates insert HTML branding",
+      "Layouts insert HTML branding; templates define the subject and message body",
+      "They are the same object, but layouts are used only in scoped applications",
       "Layouts apply only to SMS; templates apply only to email",
+    ],
+    options_pt: [
+      "Layouts definem o assunto e o corpo da mensagem; templates inserem a identidade visual em HTML",
+      "Layouts inserem a identidade visual em HTML; templates definem o assunto e o corpo da mensagem",
+      "São o mesmo objeto, mas layouts são usados apenas em aplicações com escopo",
+      "Layouts se aplicam apenas a SMS; templates se aplicam apenas a e-mail",
     ],
     correct: 1,
     explanation:
@@ -709,6 +924,7 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "Which two notification fields ensure that a user CANNOT unsubscribe from a notification?",
+    question_pt: "Quais dois campos de uma notificação garantem que o usuário NÃO possa cancelar a inscrição nela?",
     options: [
       "Active and Weight",
       "Force delivery and Mandatory",
@@ -728,11 +944,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "Where can an administrator preview the emails an instance has generated?",
+    question_pt: "Onde um administrador pode pré-visualizar os e-mails gerados por uma instância?",
     options: [
-      "All > System Mailboxes > Outbound > Outbox, then right-click the Created Date column and select Preview Email",
-      "All > System Logs > Emails Sent",
+      "All > System Mailboxes > Outbound > Outbox",
+      "All > System Logs > Emails > Sent messages",
       "All > System Notification > Email > Preview",
-      "The Activity Stream of each record",
+      "The Activity Stream of each related record",
+    ],
+    options_pt: [
+      "All > System Mailboxes > Outbound > Outbox",
+      "All > System Logs > Emails > Sent messages",
+      "All > System Notification > Email > Preview",
+      "O Activity Stream de cada registro relacionado",
     ],
     correct: 0,
     explanation:
@@ -747,11 +970,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "By default, what happens when a notification has more than 100 intended recipients?",
+    question_pt: "Por padrão, o que acontece quando uma notificação tem mais de 100 destinatários previstos?",
     options: [
-      "The notification fails and is logged as an error",
-      "The system creates multiple notification messages with up to 100 recipients each",
-      "Only the first 100 recipients receive it",
+      "The notification is not sent and an error is written to the system log",
+      "Multiple messages are created, with up to 100 recipients each",
+      "Only the first 100 recipients receive it and the others are skipped",
       "The notification is converted to a digest sent once daily",
+    ],
+    options_pt: [
+      "A notificação não é enviada e um erro é gravado no log do sistema",
+      "São criadas várias mensagens, com até 100 destinatários cada",
+      "Somente os primeiros 100 destinatários a recebem e os demais são ignorados",
+      "A notificação é convertida em um digest enviado uma vez por dia",
     ],
     correct: 1,
     explanation:
@@ -766,11 +996,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "What happens if a notification is addressed to a user whose record is INACTIVE in the User [sys_user] table?",
+    question_pt: "O que acontece se uma notificação for endereçada a um usuário cujo registro está INATIVO na tabela User [sys_user]?",
     options: [
-      "The system sends it to the user's manager instead",
-      "The system does not send the notification to that user",
+      "The notification is sent to the user's manager instead",
+      "The notification is not sent to that user",
       "The notification is queued until the user is reactivated",
       "The notification is sent to the guest user",
+    ],
+    options_pt: [
+      "A notificação é enviada ao gerente do usuário",
+      "A notificação não é enviada àquele usuário",
+      "A notificação fica na fila até o usuário ser reativado",
+      "A notificação é enviada ao usuário guest",
     ],
     correct: 1,
     explanation:
@@ -785,8 +1022,9 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "Which application is the unified interface for creating dashboards and data visualizations from multiple data sources?",
+    question_pt: "Qual aplicação é a interface unificada para criar dashboards e visualizações de dados a partir de várias fontes?",
     options: [
-      "Analytics Center (Platform Analytics)",
+      "Analytics Center",
       "CMDB Workspace",
       "Catalog Builder",
       "Now Assist Admin",
@@ -804,11 +1042,12 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "Which three configuration sections does the Visualization Designer provide?",
+    question_pt: "Quais três seções de configuração o Visualization Designer oferece?",
     options: [
       "Type, Data sources and Presentation",
-      "Trigger, Action and Data",
+      "Trigger, Conditions and Actions",
       "Who, When and What",
-      "Retrieve, Preview and Commit",
+      "Retrieve, Preview and Commit changes",
     ],
     correct: 0,
     explanation:
@@ -823,11 +1062,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "You placed a visualization on a dashboard and shared the dashboard with the ITIL group, but they cannot see the chart data. What is the most likely cause?",
+    question_pt: "Você colocou uma visualização em um dashboard e o compartilhou com o grupo ITIL, mas os membros não veem os dados do gráfico. Qual é a causa mais provável?",
     options: [
-      "The dashboard must be exported first",
-      "The visualization itself must also be shared with the user, group or role — not just the dashboard",
+      "The dashboard has to be exported to PDF before the group can open it",
+      "The visualization itself must also be shared with the group",
       "Dashboards cannot be shared with groups, only with individual users",
-      "Only Performance Analytics widgets can be shared",
+      "Only Performance Analytics widgets can be shared through a dashboard",
+    ],
+    options_pt: [
+      "O dashboard precisa ser exportado para PDF antes de o grupo abri-lo",
+      "A própria visualização também precisa ser compartilhada com o grupo",
+      "Dashboards não podem ser compartilhados com grupos, apenas com usuários individuais",
+      "Somente widgets de Performance Analytics podem ser compartilhados em um dashboard",
     ],
     correct: 1,
     explanation:
@@ -842,11 +1088,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "What is the difference between a visualization created from a table and Performance Analytics?",
+    question_pt: "Qual é a diferença entre uma visualização criada a partir de uma tabela e o Performance Analytics?",
     options: [
-      "There is no difference; both show historical trends",
-      "A visualization from a table shows the CURRENT state of platform data; Performance Analytics captures snapshots on a schedule to show performance iteratively over time",
-      "Performance Analytics only works on the Incident table",
-      "Visualizations require the pa_admin role; Performance Analytics does not",
+      "There is no difference: both of them show historical trends over time",
+      "Table visualizations show current data; Performance Analytics shows trends",
+      "Performance Analytics works only on Incident; visualizations work on any table",
+      "Table visualizations require the pa_admin role; Performance Analytics does not",
+    ],
+    options_pt: [
+      "Não há diferença: ambos mostram tendências históricas ao longo do tempo",
+      "Visualizações de tabela mostram dados atuais; Performance Analytics mostra tendências",
+      "Performance Analytics só funciona em Incident; visualizações funcionam em qualquer tabela",
+      "Visualizações de tabela exigem a role pa_admin; Performance Analytics não",
     ],
     correct: 1,
     explanation:
@@ -861,11 +1114,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "A fulfiller needs real-time collaboration with colleagues about several incidents at the same time, keeping the context of each record. Which feature should they use?",
+    question_pt: "Um fulfiller precisa colaborar em tempo real com colegas sobre vários incidents ao mesmo tempo, mantendo o contexto de cada registro. Qual recurso deve usar?",
     options: [
       "Virtual Agent",
       "Sidebar with docked chat windows",
       "Connect Support broadcast",
       "Email notifications with a watch list",
+    ],
+    options_pt: [
+      "Virtual Agent",
+      "Sidebar com janelas de chat acopladas",
+      "Broadcast do Connect Support",
+      "Notificações por e-mail com watch list",
     ],
     correct: 1,
     explanation:
@@ -880,11 +1140,18 @@ export const configuringApplicationsQuestions: Question[] = [
     type: "single",
     question:
       "In a Sidebar discussion, what is true about customers and non-fulfiller roles?",
+    question_pt: "Em uma discussão do Sidebar, o que é verdade sobre clientes e roles que não são de fulfiller?",
     options: [
-      "They see all discussion messages in the activity stream",
-      "They do not have access to the record nor to the conversation tile, similar to work notes",
-      "They can join the discussion but cannot post",
+      "They can read every discussion message in the record's activity stream",
+      "They have no access to the record nor to the conversation",
+      "They can join the discussion and read it, but they cannot post messages",
       "They receive an email copy of every message",
+    ],
+    options_pt: [
+      "Podem ler todas as mensagens da discussão no activity stream do registro",
+      "Não têm acesso ao registro nem à conversa",
+      "Podem entrar na discussão e lê-la, mas não podem postar mensagens",
+      "Recebem uma cópia por e-mail de cada mensagem",
     ],
     correct: 1,
     explanation:

@@ -12,6 +12,7 @@ export const platformNavigationQuestions: Question[] = [
     type: "single",
     question:
       "The ServiceNow Platform is categorized as which type of cloud offering?",
+    question_pt: "A plataforma ServiceNow é classificada como qual tipo de oferta de nuvem?",
     options: [
       "Infrastructure as a Service (IaaS)",
       "Application Platform as a Service (aPaaS)",
@@ -31,6 +32,7 @@ export const platformNavigationQuestions: Question[] = [
     type: "multiple",
     question:
       "Which tables are described as common tables found across MULTIPLE ServiceNow applications? (Choose 3)",
+    question_pt: "Quais tabelas são descritas como tabelas comuns, encontradas em VÁRIAS aplicações do ServiceNow? (Escolha 3)",
     options: [
       "User [sys_user]",
       "Incident [incident]",
@@ -51,6 +53,7 @@ export const platformNavigationQuestions: Question[] = [
     type: "single",
     question:
       "Which persona type can perform all requester actions AND view or modify approval records directed to them?",
+    question_pt: "Qual tipo de persona pode executar todas as ações de um requester E visualizar ou modificar registros de aprovação direcionados a ela?",
     options: [
       "Fulfiller",
       "Specialized Administrator",
@@ -70,11 +73,18 @@ export const platformNavigationQuestions: Question[] = [
     type: "single",
     question:
       "Which statement about the Requester (Employee Self Service) persona is correct?",
+    question_pt: "Qual afirmação sobre a persona Requester (Employee Self Service) está correta?",
     options: [
       "Requesters are assigned the itil role so they can submit requests",
-      "Requesters do not have roles, but can submit and manage their own requests and access public pages",
+      "Requesters have no roles, but can submit and manage their own requests",
       "Requesters must be members of at least one group to submit a request",
       "Requesters are assigned the approver_user role by default",
+    ],
+    options_pt: [
+      "Requesters recebem a role itil para poderem enviar solicitações",
+      "Requesters não têm roles, mas podem enviar e gerenciar suas próprias solicitações",
+      "Requesters precisam ser membros de pelo menos um grupo para enviar uma solicitação",
+      "Requesters recebem a role approver_user por padrão",
     ],
     correct: 1,
     explanation:
@@ -89,6 +99,7 @@ export const platformNavigationQuestions: Question[] = [
     type: "single",
     question:
       "In ITSM, which role opens up the access a Fulfiller needs to create, update and resolve incidents, plus related Knowledge and Service Catalog task records?",
+    question_pt: "No ITSM, qual role concede o acesso de que um Fulfiller precisa para criar, atualizar e resolver incidents, além dos registros relacionados de Knowledge e de tarefas do Service Catalog?",
     options: ["catalog_admin", "itil", "approver_user", "impersonator"],
     correct: 1,
     explanation:
@@ -103,11 +114,18 @@ export const platformNavigationQuestions: Question[] = [
     type: "single",
     question:
       "An administrator wants to verify what a user can see and do in the platform. What is the recommended approach, and what is its main limitation?",
+    question_pt: "Um administrador quer verificar o que um usuário pode ver e fazer na plataforma. Qual é a abordagem recomendada e qual é sua principal limitação?",
     options: [
-      "Log in with the user's password; there is no limitation",
-      "Impersonate the user; but impersonating a user with an application-specific admin role does not grant access to features protected by that role",
-      "Delegate the user's roles to yourself; but delegation expires after 24 hours",
-      "Read the ACLs on the user record; but ACLs do not show module access",
+      "Log in with the user's password; but the session is limited to read-only access",
+      "Impersonate the user; but features protected by application-specific admin roles stay blocked",
+      "Delegate the user's roles to yourself; but the delegation expires automatically after 24 hours",
+      "Read the ACLs on the user record; but ACLs do not show which modules the user can access",
+    ],
+    options_pt: [
+      "Entrar com a senha do usuário; mas a sessão fica limitada a somente leitura",
+      "Impersonar o usuário; mas recursos protegidos por roles de admin específicas de aplicação continuam bloqueados",
+      "Delegar as roles do usuário a você; mas a delegação expira automaticamente após 24 horas",
+      "Ler as ACLs no registro do usuário; mas as ACLs não mostram quais módulos ele pode acessar",
     ],
     correct: 1,
     explanation:
@@ -122,11 +140,18 @@ export const platformNavigationQuestions: Question[] = [
     type: "single",
     question:
       "What is the difference between impersonation and delegation in ServiceNow?",
+    question_pt: "Qual é a diferença entre impersonation e delegation no ServiceNow?",
     options: [
-      "They are the same feature with different names",
-      "Impersonation is used by admins to test and troubleshoot access (acting as the user in the UI); delegation lets a designated user perform actions such as approvals on behalf of another without logging in as them",
-      "Impersonation requires the delegate role; delegation requires the impersonator role",
-      "Delegation is used for testing; impersonation is used in workflow scenarios",
+      "They are the same feature: impersonation is the classic name and delegation is the Next Experience name",
+      "Impersonation lets admins test access as another user; delegation lets someone act on a user's behalf",
+      "Impersonation requires the delegate role to be granted; delegation requires the impersonator role",
+      "Delegation is used by admins to test access; impersonation is used to approve on another user's behalf",
+    ],
+    options_pt: [
+      "São o mesmo recurso: impersonation é o nome clássico e delegation é o nome na Next Experience",
+      "Impersonation permite que admins testem o acesso como outro usuário; delegation permite que alguém aja em nome de um usuário",
+      "Impersonation exige a role delegate; delegation exige a role impersonator",
+      "Delegation é usada por admins para testar acessos; impersonation é usada para aprovar em nome de outro usuário",
     ],
     correct: 1,
     explanation:
@@ -141,6 +166,7 @@ export const platformNavigationQuestions: Question[] = [
     type: "single",
     question:
       "Which system property must be added and set to true so that impersonation events for interactive sessions are written to the System Log?",
+    question_pt: "Qual propriedade de sistema deve ser adicionada e definida como true para que os eventos de impersonation de sessões interativas sejam gravados no System Log?",
     options: [
       "glide.sys.log_impersonation",
       "glide.ui.impersonate.audit",
@@ -160,11 +186,18 @@ export const platformNavigationQuestions: Question[] = [
     type: "single",
     question:
       "Which ServiceNow reserved account is used for unauthenticated / pre-authentication actions, such as updating Failed Login Attempts?",
+    question_pt: "Qual conta reservada do ServiceNow é usada para ações não autenticadas / pré-autenticação, como atualizar Failed Login Attempts?",
     options: [
       "The system user",
       "The guest user",
       "The admin user",
       "The impersonator user",
+    ],
+    options_pt: [
+      "O usuário system",
+      "O usuário guest",
+      "O usuário admin",
+      "O usuário impersonator",
     ],
     correct: 1,
     explanation:
@@ -179,11 +212,18 @@ export const platformNavigationQuestions: Question[] = [
     type: "single",
     question:
       "A role has been assigned to a group. An administrator needs to revoke that role from one specific user in the group. What must be done?",
+    question_pt: "Uma role foi atribuída a um grupo. O administrador precisa revogar essa role de um usuário específico do grupo. O que deve ser feito?",
     options: [
       "Delete the role from the user's Roles related list",
-      "Remove the user from the group to which the role is assigned",
+      "Remove the user from the group that has the role",
       "Deactivate the role record on the sys_user_role table",
       "Add an exclusion condition to the role record",
+    ],
+    options_pt: [
+      "Excluir a role da related list Roles do usuário",
+      "Remover o usuário do grupo que possui a role",
+      "Desativar o registro da role na tabela sys_user_role",
+      "Adicionar uma condição de exclusão ao registro da role",
     ],
     correct: 1,
     explanation:
@@ -198,11 +238,18 @@ export const platformNavigationQuestions: Question[] = [
     type: "single",
     question:
       "The catalog_admin role contains the user_criteria_admin and catalog roles. What happens when a group is assigned the catalog_admin role?",
+    question_pt: "A role catalog_admin contém as roles user_criteria_admin e catalog. O que acontece quando um grupo recebe a role catalog_admin?",
     options: [
       "Only the catalog_admin permissions are granted; contained roles must be added separately",
       "The group inherits the permissions of all three roles automatically",
       "The contained roles are granted only after the next login",
       "Contained roles are ignored when a role is assigned to a group",
+    ],
+    options_pt: [
+      "Somente as permissões de catalog_admin são concedidas; as roles contidas devem ser adicionadas separadamente",
+      "O grupo herda automaticamente as permissões das três roles",
+      "As roles contidas são concedidas somente após o próximo login",
+      "Roles contidas são ignoradas quando uma role é atribuída a um grupo",
     ],
     correct: 1,
     explanation:
@@ -217,11 +264,18 @@ export const platformNavigationQuestions: Question[] = [
     type: "single",
     question:
       "A user has NO roles assigned. Which statement is true about what they can access?",
+    question_pt: "Um usuário NÃO tem nenhuma role atribuída. Qual afirmação é verdadeira sobre o que ele pode acessar?",
     options: [
-      "They cannot log in to the instance at all",
-      "They can log in and access anything the administrator configured that does not require a specific role — dashboards, Service Catalog, knowledge articles and surveys",
+      "They cannot log in to the instance until an administrator assigns a role",
+      "They can log in and access anything that does not require a specific role",
       "They can only access the Employee Center portal, never the core platform",
-      "They automatically receive the itil role at first login",
+      "They automatically receive the itil role the first time they log in",
+    ],
+    options_pt: [
+      "Não consegue fazer login na instância até que um administrador atribua uma role",
+      "Pode fazer login e acessar tudo o que não exige uma role específica",
+      "Só pode acessar o portal Employee Center, nunca a plataforma core",
+      "Recebe automaticamente a role itil no primeiro login",
     ],
     correct: 1,
     explanation:
@@ -236,6 +290,7 @@ export const platformNavigationQuestions: Question[] = [
     type: "single",
     question:
       "Which interface provides agents a unified view for managing the lifecycle of ITSM task records such as incidents, requests and walk-ups?",
+    question_pt: "Qual interface oferece aos agentes uma visão unificada para gerenciar o ciclo de vida de registros de tarefa do ITSM, como incidents, requests e walk-ups?",
     options: [
       "Employee Center",
       "Service Operations Workspace",
@@ -255,11 +310,18 @@ export const platformNavigationQuestions: Question[] = [
     type: "single",
     question:
       "Which roles are required to view the Application usage overview and ServiceNow Store usage overview dashboards (Subscription Management)?",
+    question_pt: "Quais roles são necessárias para ver os dashboards Application usage overview e ServiceNow Store usage overview (Subscription Management)?",
     options: [
       "itil or itil_admin",
       "admin or usage_admin",
       "catalog_admin or subscription_admin",
       "security_admin only",
+    ],
+    options_pt: [
+      "itil ou itil_admin",
+      "admin ou usage_admin",
+      "catalog_admin ou subscription_admin",
+      "somente security_admin",
     ],
     correct: 1,
     explanation:
@@ -274,6 +336,7 @@ export const platformNavigationQuestions: Question[] = [
     type: "single",
     question:
       "A filter condition in a list is made up of which three components?",
+    question_pt: "Uma condição de filtro em uma lista é composta por quais três componentes?",
     options: [
       "Table, View, Value",
       "Field, Operator, Value",
@@ -293,11 +356,18 @@ export const platformNavigationQuestions: Question[] = [
     type: "single",
     question:
       "In a list, you type 'Email' into the Short description search box and press Enter, then you type '*email'. What is the difference in the resulting filter?",
+    question_pt: "Em uma lista, você digita 'Email' na caixa de busca de Short description e pressiona Enter; depois digita '*email'. Qual é a diferença no filtro resultante?",
     options: [
-      "'Email' creates 'Short description starts with Email'; '*email' creates 'Short description contains email'",
-      "Both create a 'contains' condition",
+      "'Email' creates a 'starts with' condition; '*email' creates a 'contains' condition",
+      "Both create a 'contains' condition, but only '*email' ignores upper and lower case",
       "'Email' creates an 'is' condition; '*email' creates a 'starts with' condition",
       "The asterisk is ignored by the list search box",
+    ],
+    options_pt: [
+      "'Email' cria uma condição 'starts with'; '*email' cria uma condição 'contains'",
+      "Ambos criam uma condição 'contains', mas só '*email' ignora maiúsculas e minúsculas",
+      "'Email' cria uma condição 'is'; '*email' cria uma condição 'starts with'",
+      "O asterisco é ignorado pela caixa de busca da lista",
     ],
     correct: 0,
     explanation:
@@ -312,11 +382,18 @@ export const platformNavigationQuestions: Question[] = [
     type: "single",
     question:
       "Which statement about the List Editor is correct?",
+    question_pt: "Qual afirmação sobre o List Editor está correta?",
     options: [
-      "It can only edit one record at a time and only for contiguous rows",
-      "It supports contiguous and non-contiguous editing, allowing values to be updated on multiple records at once without opening them",
+      "It can only edit one record at a time, unless the selected rows are contiguous",
+      "It can update a field on multiple records without opening them",
       "It requires the personalize_list role to be used",
-      "It bypasses field-level security so any field can be edited",
+      "It bypasses field-level security, so any field shown in the list can be edited",
+    ],
+    options_pt: [
+      "Só pode editar um registro por vez, a menos que as linhas selecionadas sejam contíguas",
+      "Pode atualizar um campo em vários registros sem abri-los",
+      "Exige a role personalize_list para ser usado",
+      "Ignora a segurança em nível de campo, então qualquer campo exibido na lista pode ser editado",
     ],
     correct: 1,
     explanation:
@@ -331,11 +408,18 @@ export const platformNavigationQuestions: Question[] = [
     type: "single",
     question:
       "What is the difference between personalizing a list and configuring a list?",
+    question_pt: "Qual é a diferença entre personalizar uma lista e configurar uma lista?",
     options: [
-      "Personalization changes the list for everyone; configuration changes it only for you",
-      "Personalization (gear icon) changes the layout only for the logged-in user; configuration (Configure > List Layout) changes it for everyone who sees that view",
-      "Both apply to all users, but personalization is temporary",
+      "Personalization changes the list for everyone; configuration changes it only for the logged-in user",
+      "Personalization affects only the logged-in user; configuration affects everyone using that view",
+      "Both apply to all users, but personalization is reverted automatically when the session ends",
       "Personalization requires the admin role; configuration requires personalize_list",
+    ],
+    options_pt: [
+      "Personalização altera a lista para todos; configuração altera apenas para o usuário logado",
+      "Personalização afeta apenas o usuário logado; configuração afeta todos que usam aquela view",
+      "Ambas se aplicam a todos os usuários, mas a personalização é revertida automaticamente ao fim da sessão",
+      "Personalização exige a role admin; configuração exige personalize_list",
     ],
     correct: 1,
     explanation:
@@ -350,7 +434,14 @@ export const platformNavigationQuestions: Question[] = [
     type: "single",
     question:
       "When editing a tag, which Viewable by option requires the admin or tags_admin role?",
+    question_pt: "Ao editar uma tag, qual opção de Viewable by exige a role admin ou tags_admin?",
     options: ["Me", "Groups and Users", "Everyone", "All options require admin"],
+    options_pt: [
+      "Me (eu)",
+      "Groups and Users (grupos e usuários)",
+      "Everyone (todos)",
+      "Todas as opções exigem admin",
+    ],
     correct: 2,
     explanation:
       "Tags can be shared with Me (owner only), Groups and Users, or Everyone. To use the Everyone option, the user must have the admin or tags_admin role. Tagged records can be reviewed in the My Tagged Documents module.",
@@ -364,11 +455,18 @@ export const platformNavigationQuestions: Question[] = [
     type: "single",
     question:
       "When a list is displayed to a user for the first time, which field determines the initial sort order FIRST?",
+    question_pt: "Quando uma lista é exibida a um usuário pela primeira vez, qual campo determina PRIMEIRO a ordenação inicial?",
     options: [
       "The number field",
       "The order field, if present in the table",
       "The name field",
       "The display field specified for the table",
+    ],
+    options_pt: [
+      "O campo number",
+      "O campo order, se existir na tabela",
+      "O campo name",
+      "O campo de exibição (display) definido para a tabela",
     ],
     correct: 1,
     explanation:

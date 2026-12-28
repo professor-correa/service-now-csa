@@ -79,7 +79,7 @@ export default function HardPage() {
               {[
                 ["Questions",     `${EXAM_CONFIG.totalQuestions} questions, domain-weighted`],
                 ["Time Limit",    `${EXAM_CONFIG.timeLimitMinutes} minutes — cannot be paused`],
-                ["Passing Score", `${EXAM_CONFIG.passingPercentage}% (${Math.ceil(EXAM_CONFIG.totalQuestions * EXAM_CONFIG.passingPercentage / 100)} correct)`],
+                ["Target Score",  `${EXAM_CONFIG.passingPercentage}% (${Math.ceil(EXAM_CONFIG.totalQuestions * EXAM_CONFIG.passingPercentage / 100)} correct)`],
                 ["Feedback",      "No answer feedback until the exam is submitted"],
                 ["Navigation",    "You may revisit any question before submitting"],
               ].map(([label, desc]) => (

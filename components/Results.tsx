@@ -74,8 +74,8 @@ export default function Results({ answers, timeTaken, totalTime, onRetry, onHome
           </p>
           <p className="text-sm mt-1" style={{ color: "var(--text-muted)" }}>
             {passed
-              ? "You met the 70% passing threshold."
-              : "A minimum of 70% is required to pass."}
+              ? "You reached the 70% target of this simulation. ServiceNow does not publish the real cut score."
+              : "The target of this simulation is 70%. ServiceNow does not publish the real cut score."}
           </p>
           {timeTaken !== undefined && mode === "hard" && (
             <p className="text-xs mt-2" style={{ color: "var(--text-dim)" }}>

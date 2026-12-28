@@ -1,6 +1,7 @@
 "use client";
 
 import { Question, Domain } from "@/data/questions";
+import QuestionCard from "@/components/QuestionCard";
 
 interface Answer {
   question: Question;
@@ -35,6 +36,7 @@ export default function Results({ answers, timeTaken, totalTime, onRetry, onHome
   const correct = answers.filter((a) => a.isCorrect).length;
   const pct     = total > 0 ? Math.round((correct / total) * 100) : 0;
   const passed  = pct >= 70;
+  const incorrect = answers.filter((a) => !a.isCorrect);
 
   const domains = Array.from(new Set(answers.map((a) => a.question.domain))) as Domain[];
   const domainStats = domains.map((domain) => {
@@ -91,6 +93,9 @@ export default function Results({ answers, timeTaken, totalTime, onRetry, onHome
         <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: "var(--text-muted)" }}>
           Performance by Domain
         </p>
+        <p className="text-xs mb-4" style={{ color: "var(--text-muted)" }}>
+          The result depends on the total score, not on a minimum per domain. Use these percentages to decide what to study.
+        </p>
         <div className="space-y-3">
           {domainStats.map((d) => {
             const color = domainColors[d.domain] ?? "var(--text-muted)";
@@ -116,42 +121,35 @@ export default function Results({ answers, timeTaken, totalTime, onRetry, onHome
 
       {/* Incorrect answers */}
       {mode === "hard" && (
-        <div
-          className="rounded-lg p-5 mb-5"
-          style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
-        >
-          <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: "var(--text-muted)" }}>
-            Incorrect Answers ({answers.filter((a) => !a.isCorrect).length})
-          </p>
-          <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
-            {answers.filter((a) => !a.isCorrect).length === 0 ? (
-              <p className="text-sm text-center py-4" style={{ color: "var(--green)" }}>
-                All answers correct.
-              </p>
-            ) : (
-              answers.filter((a) => !a.isCorrect).map((a, i) => {
-                const correctArr = Array.isArray(a.question.correct) ? a.question.correct : [a.question.correct];
-                const labels = correctArr.map((c) => ["A","B","C","D","E","F","G"][c]).join(", ");
-                return (
-                  <div
-                    key={i}
-                    className="p-3 rounded text-sm"
-                    style={{ background: "var(--bg-surface)", border: "1px solid var(--border)" }}
-                  >
-                    <p style={{ color: "var(--text)" }}>
-                      {a.question.question.length > 100
-                        ? a.question.question.slice(0, 100) + "…"
-                        : a.question.question}
+        <section className="mb-5">
+          <h2 className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: "var(--text-muted)" }}>
+            Incorrect Answers ({incorrect.length})
+          </h2>
+          {incorrect.length === 0 ? (
+            <p className="text-sm text-center py-4" style={{ color: "var(--green)" }}>
+              All answers correct.
+            </p>
+          ) : (
+            <div className="space-y-4">
+              {incorrect.map((a) => (
+                <div key={a.question.id}>
+                  {a.selected.length === 0 && (
+                    <p className="text-xs font-semibold mb-1" style={{ color: "var(--red)" }}>
+                      Not answered
                     </p>
-                    <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
-                      Correct: <span style={{ color: "var(--green)" }}>{labels}</span>
-                    </p>
-                  </div>
-                );
-              })
-            )}
-          </div>
-        </div>
+                  )}
+                  <QuestionCard
+                    question={a.question}
+                    selected={a.selected}
+                    revealed
+                    questionNumber={answers.indexOf(a) + 1}
+                    total={total}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
       )}
 
       {/* Actions */}

@@ -6,7 +6,7 @@ interface Props {
   question: Question;
   selected: number[];
   revealed: boolean;
-  onSelect: (index: number) => void;
+  onSelect?: (index: number) => void;
   questionNumber: number;
   total: number;
 }
@@ -131,7 +131,7 @@ export default function QuestionCard({
           return (
             <button
               key={idx}
-              onClick={() => !revealed && onSelect(idx)}
+              onClick={() => !revealed && onSelect?.(idx)}
               className="w-full text-left rounded flex items-start gap-3 px-4 py-3 transition-colors"
               style={{ ...stateStyle[s] }}
             >

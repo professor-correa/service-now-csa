@@ -67,7 +67,7 @@ export default function Home() {
           {[
             { label: "Questions",    value: String(EXAM_CONFIG.totalQuestions) },
             { label: "Time Limit",   value: `${EXAM_CONFIG.timeLimitMinutes} min` },
-            { label: "Passing Score",value: `${EXAM_CONFIG.passingPercentage}%` },
+            { label: "Target Score", value: `${EXAM_CONFIG.passingPercentage}%` },
           ].map((s) => (
             <div key={s.label} className="px-6 py-4" style={{ borderRight: "1px solid var(--border)" }}>
               <p className="text-xl font-bold" style={{ color: "var(--text)" }}>{s.value}</p>
